@@ -43,7 +43,6 @@ class Asset extends Model
 
     public function maintenanceRequests(): HasMany //maintenanceRequests() retrieves all maintenance requests for this asset.//
     {
-    {
         return $this->hasMany(MaintenanceRequest::class);
     }
 
@@ -51,5 +50,5 @@ class Asset extends Model
     {
         return $this->hasOne(AssetAssignment::class)
             ->whereNull('returned_at');
-    } //activeAssignment() retrieves the current assignment, if one exists.//
-}
+    } 
+} //activeAssignment() retrieves the current assignment, if one exists.//

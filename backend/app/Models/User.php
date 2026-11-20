@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -44,4 +45,34 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Department::class);
     }
+
+    public function assignments(): HasMany
+{
+    return $this->hasMany(AssetAssignment::class);
+}
+
+public function assignedAssets(): HasMany
+{
+    return $this->hasMany(AssetAssignment::class, 'assigned_by');
+}
+
+public function reportedMaintenanceRequests(): HasMany
+{
+    return $this->hasMany(MaintenanceRequest::class, 'reported_by');
+}
+
+public function handledMaintenanceRequests(): HasMany
+{
+    return $this->hasMany(MaintenanceRequest::class, 'handled_by');
+}
+
+public function maintenanceLogs(): HasMany
+{
+    return $this->hasMany(MaintenanceLog::class, 'recorded_by');
+}
+
+public function activityLogs(): HasMany
+{
+    return $this->hasMany(ActivityLog::class);
+}
 }
