@@ -1,0 +1,461 @@
+x# Task: Implement the Air Peace IT Asset Management (ITAM) Frontend UI from Figma Reference Screenshots
+
+You are working on the frontend of an existing final-year software engineering project: an IT Asset Management (ITAM) web application for Air Peace Limited.
+
+Your task is to implement the frontend UI based strictly on the supplied design reference screenshots.
+
+This is a UI implementation task, NOT a request to redesign the application, invent additional features, or build the entire system.
+
+## 1. Project Context
+
+The application is an IT Asset Management system designed to manage an organisation's IT assets throughout their lifecycle.
+
+The approved project scope is limited to IT assets. Do not introduce operations equipment, consumables, procurement, contracts, or unrelated modules from the previous rejected project.
+
+The system has three user roles:
+
+- Admin
+- Department Officer
+- Staff
+
+For this implementation phase, concentrate on the Admin interface and the IT Assets page shown in the supplied screenshots.
+
+The other roles and modules may be implemented later when their corresponding designs are available.
+
+## 2. Existing Technology Stack
+
+The project already uses:
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Axios
+- Lucide React
+- Laravel REST API backend
+- MySQL database
+
+Do not replace the existing technology stack.
+
+Before making changes:
+
+1. Inspect the entire existing frontend folder structure.
+2. Examine the existing package.json and installed dependencies.
+3. Inspect the current routing configuration.
+4. Inspect the authentication context and protected-route implementation.
+5. Inspect existing styles, components and application entry points.
+6. Identify existing reusable components before creating new ones.
+7. Preserve working authentication and routing functionality.
+
+Do not delete, overwrite or unnecessarily refactor existing working code.
+
+## 3. Design Reference Instructions
+
+Use the two supplied screenshots as the primary visual specifications:
+
+- Admin - Assets (View as Grid).jpg
+- Admin - Assets (Default View - Table) - Hover on Sidebar.jpg
+
+Both screenshots represent the same IT Assets page, with different sidebar and asset-display states.
+
+Study the screenshots carefully before implementation.
+
+Reproduce the following visual characteristics:
+
+### General application shell
+
+- Clean, minimal enterprise dashboard.
+- White background.
+- Subtle grey borders and separators.
+- Blue as the primary interface colour.
+- Rounded buttons, cards and input fields.
+- Neutral grey text and secondary labels.
+- Consistent spacing and alignment.
+- Restrained use of shadows.
+- Modern, professional appearance.
+
+### Header
+
+The application header contains:
+
+- Application logo/brand area.
+- Notification bell.
+- User avatar.
+- Logged-in user's name.
+- User profile control.
+
+Preserve the existing authentication system. Obtain the current user's details from the existing authentication context instead of hardcoding the logged-in user.
+
+### Sidebar
+
+Implement a sidebar that supports two states:
+
+1. Collapsed: icon-only navigation.
+2. Expanded: icons and navigation labels.
+
+The reference screenshots show the collapsed sidebar and the expanded sidebar.
+
+The sidebar should contain these Admin navigation items:
+
+- Dashboard
+- IT Assets
+- Assignments
+- Maintenance
+- Organisation
+- Reports & Analytics
+- Settings
+
+IT Assets must be the active navigation item in the reference implementation.
+
+Use Lucide React icons. Choose appropriate icons that visually resemble the references.
+
+The sidebar should expand and collapse smoothly. Do not make the layout jump or cause unwanted content overflow.
+
+Navigation destinations that have not been designed must display the standard Coming Soon page described later.
+
+### IT Assets page heading and toolbar
+
+The page heading is:
+
+IT Assets
+
+The page toolbar contains:
+
+- Add Asset
+- Import Assets
+- Export
+- More options menu
+
+Reproduce their appearance, spacing, sizing and alignment as closely as possible.
+
+### Asset search and display controls
+
+The asset toolbar contains:
+
+- Search Assets input.
+- Sort by dropdown, initially set to Recents.
+- View as dropdown, supporting Grid and Table.
+- Filters button.
+
+Implement the Grid/Table view switch.
+
+Changing the view must update the asset presentation without navigating away from the page.
+
+Implement search, sorting and filtering using local mock data for now.
+
+Do not connect these controls to a fabricated backend endpoint.
+
+### Grid view
+
+Reproduce the asset card layout shown in the first screenshot.
+
+Each asset card should support:
+
+- Product image.
+- Asset name.
+- Serial number.
+- Asset category.
+- Status badge.
+- Assigned employee or department.
+- Employee avatar or department icon.
+- Location.
+- Three-dot contextual menu.
+
+Use a responsive grid or masonry-style layout that resembles the reference.
+
+Asset cards should have consistent visual styling, subtle borders and rounded corners.
+
+Use suitable placeholder asset images where actual product images are unavailable. Do not use broken image URLs.
+
+Status badges should visually distinguish statuses such as:
+
+- In Use
+- Unassigned
+- Maintenance
+- In Transit
+- EOL
+
+Do not assume that these exact labels are the final database enum values. They are presentation labels taken from the supplied reference.
+
+### Table view
+
+Reproduce the table shown in the second screenshot.
+
+The table columns, in this order, are:
+
+1. Serial No.
+2. Asset Name
+3. Category
+4. Status
+5. Assigned To
+6. Location
+7. Last Updated
+8. Warranty
+9. Condition
+
+Requirements:
+
+- Appropriate column widths.
+- Compact row heights.
+- Subtle horizontal separators.
+- Status and condition badges.
+- Employee avatars where applicable.
+- Text truncation where necessary.
+- Horizontal overflow handling on smaller screens.
+- Consistent alignment and typography.
+
+The table and grid must use the same underlying mock asset dataset.
+
+### Pagination
+
+Reproduce the pagination area shown in the references.
+
+Include:
+
+- Total number of displayed assets.
+- Previous button.
+- Current page indicator.
+- Total page count.
+- Next button.
+
+Pagination should work against the local mock dataset.
+
+## 4. Reusable Component Architecture
+
+Use reusable components rather than placing the entire implementation inside one large page component.
+
+Follow and extend the existing project structure where appropriate.
+
+The suggested structure is:
+
+frontend/
+└── src/
+    ├── components/
+    │   ├── auth/
+    │   │   └── ProtectedRoute.tsx
+    │   ├── layout/
+    │   │   ├── AppLayout.tsx
+    │   │   ├── Sidebar.tsx
+    │   │   ├── SidebarItem.tsx
+    │   │   └── Header.tsx
+    │   ├── assets/
+    │   │   ├── AssetCard.tsx
+    │   │   ├── AssetGrid.tsx
+    │   │   ├── AssetTable.tsx
+    │   │   ├── AssetToolbar.tsx
+    │   │   ├── AssetFilters.tsx
+    │   │   ├── AssetStatusBadge.tsx
+    │   │   └── AssetPagination.tsx
+    │   └── ui/
+    │       ├── Button.tsx
+    │       ├── Dropdown.tsx
+    │       ├── SearchInput.tsx
+    │       ├── Avatar.tsx
+    │       ├── Badge.tsx
+    │       └── ComingSoon.tsx
+    ├── contexts/
+    │   └── AuthContext.tsx
+    ├── data/
+    │   └── mockAssets.ts
+    ├── layouts/
+    ├── lib/
+    │   └── axios.ts
+    ├── pages/
+    │   ├── Login.tsx
+    │   ├── Dashboard.tsx
+    │   ├── ComingSoon.tsx
+    │   └── assets/
+    │       └── ITAssets.tsx
+    ├── types/
+    │   └── asset.ts
+    ├── App.tsx
+    ├── main.tsx
+    └── index.css
+
+This is a suggested organisation, not permission to duplicate existing files or create unnecessary abstractions.
+
+Keep components focused, reusable and easy to understand.
+
+For example:
+
+- AssetCard should render one asset.
+- AssetGrid should render a collection of AssetCard components.
+- AssetTable should render the same asset data in tabular form.
+- AssetToolbar should manage search, sorting, view selection and filters.
+- AppLayout should compose the Header, Sidebar and page content.
+
+Define appropriate TypeScript interfaces for assets and related data.
+
+Avoid using `any` unless absolutely necessary.
+
+## 5. Strict Rules About Missing Pages and Features
+
+This is one of the most important requirements.
+
+Only implement pages, layouts, controls and interactions that are visible in the supplied screenshots or explicitly described in this prompt.
+
+Do not invent additional pages or workflows.
+
+For any navigation item whose page has not been designed, display a simple, reusable Coming Soon page.
+
+The Coming Soon page should contain:
+
+- A suitable Lucide icon.
+- The page/module name.
+- The heading "Coming Soon".
+- A short message explaining that the module is currently under development.
+- A Back to Dashboard or Go Back navigation action.
+
+Do not invent dashboards, assignment forms, maintenance forms, employee management screens, settings pages, reports or analytics interfaces.
+
+Do not build speculative modals or complex workflows for buttons whose intended behaviour cannot be established from the references.
+
+Where a visible button leads to an undesigned workflow, it may navigate to an appropriate Coming Soon page or display a simple, informative placeholder notification.
+
+The goal is to implement the visible design accurately, not to pretend that incomplete functionality already exists.
+
+## 6. Interaction Requirements
+
+Implement the following interactions:
+
+| Component | Expected behaviour |
+|---|---|
+| Sidebar | Expand and collapse |
+| Navigation | Navigate to the relevant page or Coming Soon |
+| Search | Filter assets by searchable fields |
+| Sort | Sort the displayed asset collection |
+| Grid/Table selector | Switch between asset views |
+| Filters | Open a simple filter interface |
+| Pagination | Change displayed asset records |
+| Asset card | Display the asset's information |
+| Asset contextual menu | Show only actions that can be supported without inventing a workflow |
+| Header profile | Display a profile menu or a suitable placeholder |
+| Notifications | Display a simple placeholder notification interface |
+
+For Add Asset, Import Assets and Export, do not invent forms or backend functionality that are absent from the screenshots. Provide a clear placeholder interaction until their designs and requirements are supplied.
+
+All controls must have appropriate hover, focus, active and disabled states.
+
+Ensure keyboard accessibility for interactive controls.
+
+## 7. Data Requirements
+
+Create a local mock dataset to reproduce the asset cards and table rows.
+
+Include enough records to demonstrate:
+
+- Different asset categories.
+- Assigned and unassigned assets.
+- Different employees and departments.
+- Different locations.
+- Different asset conditions.
+- Different warranty states.
+- Different asset statuses.
+
+Use realistic-looking demonstration data, but do not present invented data as actual Air Peace records.
+
+Keep mock data separate from the presentation components.
+
+The same mock data must power both Grid and Table views.
+
+Do not modify the Laravel backend or database for this task.
+
+## 8. Responsive Behaviour
+
+The primary reference is a desktop application.
+
+Prioritise fidelity to the supplied desktop screenshots.
+
+Also ensure that:
+
+- The sidebar behaves appropriately on smaller screens.
+- The asset grid adjusts its column count.
+- The table remains usable with horizontal scrolling.
+- The header does not overflow.
+- Buttons and controls remain accessible.
+
+Do not compromise desktop fidelity to over-optimise the mobile layout.
+
+## 9. Code Quality and Implementation Rules
+
+- Use TypeScript consistently.
+- Prefer reusable functional components.
+- Use React hooks appropriately.
+- Avoid unnecessarily large components.
+- Avoid duplicated styling.
+- Use semantic HTML.
+- Use Lucide React for icons.
+- Maintain consistent spacing, typography, borders and colours.
+- Keep the existing authentication implementation intact.
+- Avoid introducing new dependencies unless genuinely necessary.
+- Do not introduce a new CSS framework.
+- Do not hardcode user authentication information.
+- Do not create fake API calls.
+- Do not introduce functionality that is outside the approved ITAM scope.
+
+Use CSS variables for reusable design tokens where appropriate.
+
+## 10. Implementation Workflow
+
+Work in the following order:
+
+Phase 1 — Inspect
+- Examine the existing codebase.
+- Identify reusable existing components.
+- Understand authentication and routing.
+- Report any potential conflicts before making destructive changes.
+
+Phase 2 — Application shell
+- Implement the header.
+- Implement the collapsible sidebar.
+- Implement the main application layout.
+- Preserve protected routing.
+
+Phase 3 — IT Assets page
+- Implement the page heading and action toolbar.
+- Implement search, sorting, view selection and filters.
+- Implement Grid view.
+- Implement Table view.
+- Implement pagination.
+
+Phase 4 — Reusable components
+- Extract and organise reusable components.
+- Define TypeScript interfaces.
+- Separate mock data from UI components.
+
+Phase 5 — Missing pages
+- Create the reusable Coming Soon page.
+- Connect undesigned sidebar destinations to it.
+
+Phase 6 — Verification
+- Run the TypeScript checks and production build.
+- Resolve all errors.
+- Check browser console errors.
+- Verify all navigation and visible interactions.
+- Compare the implementation against both reference screenshots.
+- Correct obvious visual discrepancies.
+
+## 11. Important Working Instructions
+
+Do not attempt to implement everything in one enormous component.
+
+Do not make unrelated changes to existing authentication code.
+
+Do not replace the supplied design with your own interpretation.
+
+Do not assume that a feature exists simply because it is common in an ITAM application.
+
+If a requirement is unclear, inspect the existing code first. If it remains unclear, ask me rather than making an architectural assumption.
+
+Work incrementally and keep the code readable because I will personally study and maintain this codebase.
+
+At the end, provide:
+
+1. A summary of files created and modified.
+2. An explanation of the component architecture.
+3. A list of implemented interactions.
+4. A list of pages currently represented by Coming Soon.
+5. Any assumptions or limitations.
+6. The commands used to run and build the application.
+
+**Final objective:** Deliver a visually faithful, reusable and interactive Admin IT Assets interface based on the supplied screenshots, while preserving the existing project architecture and avoiding invented functionality.
