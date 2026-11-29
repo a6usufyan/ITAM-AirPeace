@@ -1,4 +1,3 @@
-
 import {
     BrowserRouter,
     Routes,
@@ -6,24 +5,78 @@ import {
     Navigate,
 } from 'react-router-dom';
 
+import ProtectedRoute from './components/auth/ProtectedRoute';
+import AppLayout from './components/layout/AppLayout';
+import { useAuth } from './contexts/AuthContext';
+import { StaffWorkspaceProvider } from './contexts/StaffWorkspaceContext';
+import ComingSoon from './pages/ComingSoon';
+import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
+import ITAssets from './pages/assets/ITAssets';
+import Assignments from './pages/assignments/Assignments';
+import MaintenanceRequests from './pages/staff/MaintenanceRequests';
+import MyAssets from './pages/staff/MyAssets';
+
+function RoleHomeRedirect() {
+    const { user } = useAuth();
+    const defaultPath = user?.role === 'Staff' ? '/my-assets' : '/assets';
+    return <Navigate to={defaultPath} replace />;
+}
 
 function App() {
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/login" element={<Login />} />
+        <StaffWorkspaceProvider>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/login" element={<Login />} />
 
-                <Route
-                    path="/dashboard"
-                    element={<div>Dashboard coming soon.</div>}
-                />
+                    <Route element={<ProtectedRoute />}>
+                        <Route element={<AppLayout />}>
+                            {/* Admin IT Assets & Assignments */}
+                            <Route path="/assets" element={<ITAssets />} />
+                            <Route path="/assignments" element={<Assignments />} />
 
-                <Route path="/" element={<Navigate to="/login" replace />} />
+                            {/* Staff / User Views */}
+                            <Route path="/my-assets" element={<MyAssets />} />
+                            <Route
+                                path="/maintenance-requests"
+                                element={<MaintenanceRequests />} />
 
-                <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-        </BrowserRouter>
+                            {/* Shared & Placeholder Routes */}
+                            <Route path="/dashboard" element={<Dashboard />} />
+                            <Route
+                                path="/maintenance"
+                                element={<ComingSoon moduleName="Maintenance" />}
+                            />
+                            <Route
+                                path="/organization"
+                                element={<ComingSoon moduleName="Organization" />}
+                            />
+                            <Route
+                                path="/reports"
+                                element={
+                                    <ComingSoon moduleName="Reports & Analytics" />
+                                }
+                            />
+                            <Route
+                                path="/settings"
+                                element={<ComingSoon moduleName="Settings" />}
+                            />
+                            <Route
+                                path="/unauthorized"
+                                element={
+                                    <ComingSoon moduleName="Unauthorized Access" />
+                                }
+                            />
+                        </Route>
+                    </Route>
+
+                    <Route path="/" element={<RoleHomeRedirect />} />
+
+                    <Route path="*" element={<RoleHomeRedirect />} />
+                </Routes>
+            </BrowserRouter>
+        </StaffWorkspaceProvider>
     );
 }
 

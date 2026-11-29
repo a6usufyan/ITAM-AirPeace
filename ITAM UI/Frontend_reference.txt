@@ -1,4 +1,4 @@
-x# Task: Implement the Air Peace IT Asset Management (ITAM) Frontend UI from Figma Reference Screenshots
+# Task: Implement the Air Peace IT Asset Management (ITAM) Frontend UI from Figma Reference Screenshots
 
 You are working on the frontend of an existing final-year software engineering project: an IT Asset Management (ITAM) web application for Air Peace Limited.
 
@@ -51,12 +51,18 @@ Do not delete, overwrite or unnecessarily refactor existing working code.
 
 ## 3. Design Reference Instructions
 
-Use the two supplied screenshots as the primary visual specifications:
+Use the supplied screenshots in `ITAM UI/` as the primary visual specifications:
 
-- Admin - Assets (View as Grid).jpg
-- Admin - Assets (Default View - Table) - Hover on Sidebar.jpg
-
-Both screenshots represent the same IT Assets page, with different sidebar and asset-display states.
+- `Login.jpg`
+- `Admin - Assets (Default View_ Table).jpg`
+- `Admin - Assets (Default View_ Table) - Hover on Sidebar.jpg`
+- `Admin - Assets (View as Grid).jpg`
+- `Staff - My Assets  (Default_ View As Table).jpg`
+- `Staff - My Assets  (View As Grid).jpg`
+- `Staff - My Assets (Sidebar on Hover).jpg`
+- `Staff - Report a Fault (empty form).jpg`
+- `Staff - Report a Fault (filled form).jpg`
+- `Staff - Maintenance Requests.jpg`
 
 Study the screenshots carefully before implementation.
 
@@ -65,9 +71,10 @@ Reproduce the following visual characteristics:
 ### General application shell
 
 - Clean, minimal enterprise dashboard.
+- Global typography set to `'Inter', sans-serif` (loaded via Google Fonts in `frontend/index.html`).
 - White background.
 - Subtle grey borders and separators.
-- Blue as the primary interface colour.
+- Blue (`#0f62fe`) as the primary interface colour.
 - Rounded buttons, cards and input fields.
 - Neutral grey text and secondary labels.
 - Consistent spacing and alignment.
@@ -101,13 +108,13 @@ The sidebar should contain these Admin navigation items:
 - IT Assets
 - Assignments
 - Maintenance
-- Organisation
+- Organization
 - Reports & Analytics
 - Settings
 
 IT Assets must be the active navigation item in the reference implementation.
 
-Use Lucide React icons. Choose appropriate icons that visually resemble the references.
+Use Lucide React icons or custom SVG icons that visually match the references.
 
 The sidebar should expand and collapse smoothly. Do not make the layout jump or cause unwanted content overflow.
 
@@ -147,13 +154,13 @@ Do not connect these controls to a fabricated backend endpoint.
 
 ### Grid view
 
-Reproduce the asset card layout shown in the first screenshot.
+Reproduce the asset card layout shown in `Admin - Assets (View as Grid).jpg`.
 
 Each asset card should support:
 
 - Product image.
 - Asset name.
-- Serial number.
+- Asset ID / Serial number.
 - Asset category.
 - Status badge.
 - Assigned employee or department.
@@ -179,19 +186,23 @@ Do not assume that these exact labels are the final database enum values. They a
 
 ### Table view
 
-Reproduce the table shown in the second screenshot.
+Reproduce the table shown in `Admin - Assets (Default View_ Table).jpg` and `Admin - Assets (Default View_ Table) - Hover on Sidebar.jpg`.
 
-The table columns, in this order, are:
+The full unoccluded table columns (11 columns in `Admin - Assets (Default View_ Table).jpg`), in order, are:
 
-1. Serial No.
-2. Asset Name
-3. Category
-4. Status
-5. Assigned To
-6. Location
-7. Last Updated
-8. Warranty
-9. Condition
+1. `#`
+2. `Asset ID`
+3. `Serial No.`
+4. `Asset Name`
+5. `Category`
+6. `Status`
+7. `Assigned To`
+8. `Location`
+9. `Last Updated`
+10. `Warranty`
+11. `Condition`
+
+*(Note: When the sidebar expands on hover, it overlays the `#` and `Asset ID` columns on the left, leaving `Serial No.` through `Condition` visible as seen in `Admin - Assets (Default View_ Table) - Hover on Sidebar.jpg`.)*
 
 Requirements:
 
@@ -226,63 +237,72 @@ Use reusable components rather than placing the entire implementation inside one
 
 Follow and extend the existing project structure where appropriate.
 
-The suggested structure is:
+The current structure is:
 
+```text
 frontend/
-└── src/
-    ├── components/
-    │   ├── auth/
-    │   │   └── ProtectedRoute.tsx
-    │   ├── layout/
-    │   │   ├── AppLayout.tsx
-    │   │   ├── Sidebar.tsx
-    │   │   ├── SidebarItem.tsx
-    │   │   └── Header.tsx
-    │   ├── assets/
-    │   │   ├── AssetCard.tsx
-    │   │   ├── AssetGrid.tsx
-    │   │   ├── AssetTable.tsx
-    │   │   ├── AssetToolbar.tsx
-    │   │   ├── AssetFilters.tsx
-    │   │   ├── AssetStatusBadge.tsx
-    │   │   └── AssetPagination.tsx
-    │   └── ui/
-    │       ├── Button.tsx
-    │       ├── Dropdown.tsx
-    │       ├── SearchInput.tsx
-    │       ├── Avatar.tsx
-    │       ├── Badge.tsx
-    │       └── ComingSoon.tsx
-    ├── contexts/
-    │   └── AuthContext.tsx
-    ├── data/
-    │   └── mockAssets.ts
-    ├── layouts/
-    ├── lib/
-    │   └── axios.ts
-    ├── pages/
-    │   ├── Login.tsx
-    │   ├── Dashboard.tsx
-    │   ├── ComingSoon.tsx
-    │   └── assets/
-    │       └── ITAssets.tsx
-    ├── types/
-    │   └── asset.ts
-    ├── App.tsx
-    ├── main.tsx
-    └── index.css
-
-This is a suggested organisation, not permission to duplicate existing files or create unnecessary abstractions.
+├── public/
+│   ├── images/
+│   │   └── itam-illustration.png
+│   ├── Favicon.svg
+│   ├── ITAM_Logo.svg
+│   └── icons.svg
+├── src/
+│   ├── components/
+│   │   ├── auth/
+│   │   │   ├── LoginForm.tsx
+│   │   │   └── ProtectedRoute.tsx
+│   │   ├── layout/
+│   │   │   ├── AppLayout.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── SidebarItem.tsx
+│   │   │   └── Header.tsx
+│   │   ├── assets/
+│   │   │   ├── AssetCard.tsx
+│   │   │   ├── AssetGrid.tsx
+│   │   │   ├── AssetTable.tsx
+│   │   │   ├── AssetToolbar.tsx
+│   │   │   ├── AssetFilters.tsx
+│   │   │   ├── AssetStatusBadge.tsx
+│   │   │   └── AssetPagination.tsx
+│   │   ├── staff/
+│   │   │   ├── ReportFaultDrawer.tsx
+│   │   │   ├── StaffAssetCard.tsx
+│   │   │   ├── StaffAssetGrid.tsx
+│   │   │   └── StaffAssetTable.tsx
+│   │   └── ui/
+│   │       ├── Button.tsx
+│   │       ├── Dropdown.tsx
+│   │       ├── SearchInput.tsx
+│   │       ├── Avatar.tsx
+│   │       ├── Badge.tsx
+│   │       └── ComingSoon.tsx
+│   ├── contexts/
+│   │   ├── AuthContext.tsx
+│   │   └── StaffWorkspaceContext.tsx
+│   ├── data/
+│   │   ├── mockAssets.ts
+│   │   └── mockStaffData.ts
+│   ├── lib/
+│   │   └── axios.ts
+│   ├── pages/
+│   │   ├── Login.tsx
+│   │   ├── Dashboard.tsx
+│   │   ├── ComingSoon.tsx
+│   │   ├── assets/
+│   │   │   └── ITAssets.tsx
+│   │   └── staff/
+│   │       ├── MyAssets.tsx
+│   │       └── MaintenanceRequests.tsx
+│   ├── types/
+│   │   └── asset.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+└── index.html
+```
 
 Keep components focused, reusable and easy to understand.
-
-For example:
-
-- AssetCard should render one asset.
-- AssetGrid should render a collection of AssetCard components.
-- AssetTable should render the same asset data in tabular form.
-- AssetToolbar should manage search, sorting, view selection and filters.
-- AppLayout should compose the Header, Sidebar and page content.
 
 Define appropriate TypeScript interfaces for assets and related data.
 
@@ -304,7 +324,7 @@ The Coming Soon page should contain:
 - The page/module name.
 - The heading "Coming Soon".
 - A short message explaining that the module is currently under development.
-- A Back to Dashboard or Go Back navigation action.
+- A Back to IT Assets / Go Back navigation action.
 
 Do not invent dashboards, assignment forms, maintenance forms, employee management screens, settings pages, reports or analytics interfaces.
 
@@ -395,67 +415,81 @@ Do not compromise desktop fidelity to over-optimise the mobile layout.
 
 Use CSS variables for reusable design tokens where appropriate.
 
-## 10. Implementation Workflow
+---
 
-Work in the following order:
+## 12. Current Implementation Status & Agent Handoff Guide (Last Updated: Nov 29, 2026)
 
-Phase 1 — Inspect
-- Examine the existing codebase.
-- Identify reusable existing components.
-- Understand authentication and routing.
-- Report any potential conflicts before making destructive changes.
+This section documents exactly what has already been built in `frontend/` and what remains unimplemented so the next agent or developer knows where to pick up.
 
-Phase 2 — Application shell
-- Implement the header.
-- Implement the collapsible sidebar.
-- Implement the main application layout.
-- Preserve protected routing.
+### A. What Has Been Implemented (30 / 30 Supplied Mockups Complete)
 
-Phase 3 — IT Assets page
-- Implement the page heading and action toolbar.
-- Implement search, sorting, view selection and filters.
-- Implement Grid view.
-- Implement Table view.
-- Implement pagination.
+1. **Authentication & Login UI (`Login.jpg`)**:
+   - Split-screen Sign In page (`src/pages/Login.tsx`, `src/components/auth/LoginForm.tsx`) with left blue showcase panel (`/images/itam-illustration.png`), email/password form, error handling (403 inactive, 422 invalid credentials, network error), and "Contact Admin" mailto link.
+   - Laravel Sanctum SPA session authentication context (`src/contexts/AuthContext.tsx`), Axios CSRF setup (`src/lib/axios.ts`), and role-aware `ProtectedRoute` (`src/components/auth/ProtectedRoute.tsx`).
+   - Post-login and authenticated root (`/`) redirect to `/my-assets` for Staff or `/assets` for Admin.
 
-Phase 4 — Reusable components
-- Extract and organise reusable components.
-- Define TypeScript interfaces.
-- Separate mock data from UI components.
+2. **Brand Assets & Global Typography**:
+   - Global font is set to `'Inter', sans-serif` across the entire application (loaded from Google Fonts in `frontend/index.html` and applied via `*` and `--font-sans` in `frontend/src/index.css`).
+   - Redesigned app logo placed at `frontend/public/ITAM_Logo.svg` (rendered by `ItamLogoMark` in `src/components/layout/Sidebar.tsx`).
+   - Redesigned browser favicon placed at `frontend/public/Favicon.svg` and linked in `frontend/index.html` with page title `Air Peace ITAM`.
 
-Phase 5 — Missing pages
-- Create the reusable Coming Soon page.
-- Connect undesigned sidebar destinations to it.
+3. **Application Shell (`src/components/layout/`)**:
+   - `AppLayout.tsx`: Persistent shell wrapping authenticated routes. Reserves `66px` for the collapsed sidebar rail so expanding the sidebar does not shift page content, and mounts all global slide-over drawers (`ReportFaultDrawer`, `RequestAssetDrawer`, `ViewAssetRequestsDrawer`, `ReportMissingAssetDrawer`, `StaffAssetDetailDrawer`, `MaintenanceRequestDetailDrawer`, `NewAssignmentDrawer`).
+   - `Sidebar.tsx` & `SidebarItem.tsx`: Supports collapsed (`66px` icon-only) and expanded (`242px` hover/click overlay with dual-color `IT` + `AM` wordmark and labels) states on desktop, plus a slide-over drawer with backdrop on mobile (`<= 768px`). Renders the 7 Admin navigation items (`Dashboard`, `IT Assets`, `Assignments`, `Maintenance`, `Organization`, `Reports & Analytics`, `Settings`) or the 3 Staff items (`Dashboard`, `My Assets`, `Maintenance Requests`) based on `activeRole` / route.
+   - `Header.tsx`: Top header bar with mobile drawer toggle button, notification bell button + placeholder notifications popover (`0 unread`), and user profile pill populated dynamically from `useAuth()` (initials avatar, full name, email, role badge, **"Switch to Staff View" / "Switch to Admin View"** toggle, link to `/settings`, and working `Sign Out` action).
 
-Phase 6 — Verification
-- Run the TypeScript checks and production build.
-- Resolve all errors.
-- Check browser console errors.
-- Verify all navigation and visible interactions.
-- Compare the implementation against both reference screenshots.
-- Correct obvious visual discrepancies.
+4. **Admin IT Assets Page (`src/pages/assets/ITAssets.tsx` & `src/components/assets/`)**:
+   - Covers `Admin - Assets (Default View_ Table).jpg`, `Admin - Assets (Default View_ Table) - Hover on Sidebar.jpg`, `Admin - Assets (View as Grid).jpg`, and `Admin - Assets (Applying Filter).jpg`.
+   - **Page Header & Action Toolbar**: `IT Assets` title + `+ Add Asset`, `Import Assets`, `Export`, and `...` More Options menu (`Reset Filters & Sort`, `Bulk Actions (Coming Soon)`).
+   - **KPI Summary Cards (`KpiStatGrid.tsx`)**: 4 summary cards (`Total Assets`, `In Use`, `Under Maintenance`, `Unassigned`).
+   - **Sub-Toolbar (`AssetToolbar.tsx` & `AssetFilters.tsx`)**: Live search, `Sort by` dropdown (`Recents`, `Name (A-Z)`, `Name (Z-A)`, `Category`, `Status`), `View as` dropdown (`Table` / `Grid`), and inline `Filters` bar (`Status`, `Asset Category`, `Condition`, `Date Range` From/To, and `Department/Location`).
+   - **Table View (`AssetTable.tsx`)**: 11 columns (`#`, `Asset ID`, `Serial No.`, `Asset Name`, `Category`, `Status`, `Assigned To`, `Location`, `Last Updated`, `Warranty`, `Condition`) with badges and employee/department avatars.
+   - **Grid View (`AssetGrid.tsx` & `AssetCard.tsx`)**: Responsive card grid with product illustrations, status pills, contextual menu, and conditional assignee footer.
+   - **Pagination (`AssetPagination.tsx`) & Mock Dataset (`src/data/mockAssets.ts`)**: 22 mock asset records powering both views.
 
-## 11. Important Working Instructions
+5. **Admin Assignments Page & New Assignment Drawer (`src/pages/assignments/Assignments.tsx`, `src/components/assignments/NewAssignmentDrawer.tsx`, `src/data/mockAssignments.ts`)**:
+   - Covers `Admin - Assignments.jpg`, `Admin - New Assignment (Blank).jpg`, `Admin - New Assignment (filled form - Assigned to Personnel).jpg`, `Admin - New Assignment (filled form - Assigned to Department).jpg`, and `Admin - New Assignment (Submitted Successfully).jpg`.
+   - **Page Header & KPI Cards**: `Assignments` title + `+ New Assignment`, `Export`, `...` More Options menu, and 4 KPI cards (`Total Assignments`, `Active Assignments`, `Returned Assets`, `Recent Assignments — Last 30 days`).
+   - **Assignments Table**: Live search (`Search Assignments...`), `Sort by` dropdown, `Filters` panel (`Status`, `Department`), 10-column table (`#`, `Assign. ID`, `Serial No.`, `Asset Name`, `Assigned To`, `Department`, `Location`, `Assign. Date`, `Assigned By`, `Status` with `Active`/`Returned` badges), and pagination footer.
+   - **New Assignment Slide-Over Drawer (`NewAssignmentDrawer.tsx`)**: Native `<dialog>` drawer with `Personnel` / `Department` segmented tabs, `Asset` dropdown auto-populating 2×2 read-only metadata (`Asset Category`, `Current Status`, `Serial Number`, `Current Location`), `Assign To` dropdown auto-populating Personnel (`Employee ID`, `Department`, `Employee Location`) or Department (`Department Officer`, `Department Location`), `Fill Sample` helper, `Discard` / `Confirm Assignment` actions, and `DrawerSuccessState` confirmation (`Asset Assigned Successfully!` with `Assignment ID`).
 
-Do not attempt to implement everything in one enormous component.
+6. **Staff / User Interface (`src/pages/staff/`, `src/components/staff/`, `src/contexts/StaffWorkspaceContext.tsx`, `src/data/mockStaffData.ts`)**:
+   - **Staff — Dashboard (`/dashboard` in Staff View — `src/pages/staff/StaffDashboard.tsx`)**:
+     - Covers `Staff - Dashboard.jpg`. Renders `Dashboard` heading + `Report Fault` button, `My Assets` donut chart card (`06 Total assigned assets`, `In Use` / `Under Maintenance` legend and SVG ring with callouts), 2×2 request KPI cards (`Pending Maintenance Requests`, `Pending Asset Requests`, `Resolved Maintenance Requests`, `Resolved Asset Requests`), `Assigned Assets by Category` list, `Recently Assigned Assets` table (`View All Assigned Assets` -> `/my-assets`), and `Recent Maintenance Requests` table (`View All Maintenance Requests` -> `/maintenance-requests`).
+   - **Staff — My Assets (`/my-assets` — `src/pages/staff/MyAssets.tsx`)**:
+     - Covers `Staff - My Assets (Default_ View As Table).jpg`, `Staff - My Assets (View As Grid).jpg`, `Staff - My Assets (Filters On).jpg`, `Staff - My Assets (Sidebar on Hover).jpg`, and `Staff - View Asset.jpg`.
+     - Includes KPI stat cards, `+ Request an Asset`, `View Asset Requests` (with pending count badge), `Report Fault`, 9-column table (`StaffAssetTable.tsx`), card grid (`StaffAssetGrid.tsx` / `StaffAssetCard.tsx`), inline filters, and click-through `StaffAssetDetailDrawer.tsx` (QR pill, full asset specs, `Report Missing`, and `Report Fault` triggers).
+   - **Staff — Report a Fault Drawer (`src/components/staff/ReportFaultDrawer.tsx`)**:
+     - Covers empty, filled, and submitted-success mockups with notched floating labels, evidence upload/preview, `Fill Sample`, and `DrawerSuccessState` linking straight into Maintenance Request details.
+   - **Staff — Report Asset Missing Drawer (`src/components/staff/ReportMissingAssetDrawer.tsx`)**:
+     - Covers blank, filled, and submitted-success mockups with incident type, last known location, last seen date, optional evidence upload, declaration confirmation checkbox, and `DrawerSuccessState`.
+   - **Staff — Request an Asset & View Asset Requests Drawers (`RequestAssetDrawer.tsx`, `ViewAssetRequestsDrawer.tsx`)**:
+     - Covers `New Asset` and `Replacement` request flows, submission success state, searchable `Asset Requests` card list, and detailed views for both New Asset and Replacement requests with `RequestTimeline.tsx`.
+   - **Staff — Maintenance Requests (`/maintenance-requests` — `src/pages/staff/MaintenanceRequests.tsx` & `MaintenanceRequestDetailDrawer.tsx`)**:
+     - Covers `Staff - Maintenance Requests.jpg` and `Staff - View Maintenance Request Details.jpg` with 4 KPI cards, `Track Maintenace Request` and `Report Fault` actions, search/sort/filters, 7-column table, and click-through detail drawer with `RequestTimeline.tsx`.
 
-Do not make unrelated changes to existing authentication code.
+7. **Placeholder / Coming Soon Pages (`src/pages/ComingSoon.tsx`, `src/components/ui/ComingSoon.tsx`)**:
+   - Connected to Admin `/dashboard`, `/maintenance`, `/organization`, `/reports`, `/settings`, and `/unauthorized`.
 
-Do not replace the supplied design with your own interpretation.
+---
 
-Do not assume that a feature exists simply because it is common in an ITAM application.
+### B. What Has NOT Been Implemented Yet (Next Steps / Pending Scope)
 
-If a requirement is unclear, inspect the existing code first. If it remains unclear, ask me rather than making an architectural assumption.
+When picking up development from here, the following modules, workflows, and backend integrations remain to be built once their Figma designs and backend API specifications are provided:
 
-Work incrementally and keep the code readable because I will personally study and maintain this codebase.
+1. **Backend API Integration for Admin & Staff Views**:
+   - Currently, `ITAssets.tsx`, `Assignments.tsx`, `NewAssignmentDrawer.tsx`, `StaffDashboard.tsx`, `MyAssets.tsx`, `MaintenanceRequests.tsx`, and all Staff drawers operate on local mock state (`src/data/mockAssets.ts`, `src/data/mockAssignments.ts`, `src/data/mockStaffData.ts`).
+   - Needs Laravel REST API endpoints (e.g., `GET /api/assets`, `GET /api/assignments`, `POST /api/assignments`, `GET /api/my-assets`, `GET /api/maintenance-requests`, `POST /api/maintenance-requests`, `POST /api/asset-requests`, `POST /api/missing-reports`) and Axios integration.
 
-At the end, provide:
+2. **Undesigned Action Workflows (Currently Showing Placeholder Toast Notifications)**:
+   - **Admin IT Assets**: `+ Add Asset`, `Import Assets`, `Export`, full Asset Detail/Edit/Delete views, and `Bulk Actions`.
+   - **Admin Assignments**: `Export`, Assignment Detail/Return workflow, and `Bulk Actions`.
 
-1. A summary of files created and modified.
-2. An explanation of the component architecture.
-3. A list of implemented interactions.
-4. A list of pages currently represented by Coming Soon.
-5. Any assumptions or limitations.
-6. The commands used to run and build the application.
+3. **Undesigned Sidebar Modules (Currently Routed to `ComingSoon.tsx`)**:
+   - **Admin Modules**: **Admin Dashboard (`/dashboard` when in Admin role)**, **Maintenance (`/maintenance`)**, **Organization (`/organization`)**, **Reports & Analytics (`/reports`)**, and **Settings (`/settings`)**.
 
-**Final objective:** Deliver a visually faithful, reusable and interactive Admin IT Assets interface based on the supplied screenshots, while preserving the existing project architecture and avoiding invented functionality.
+4. **Header Notifications Backend Integration**:
+   - Currently, the notification bell in `Header.tsx` displays an empty placeholder popover (`0 unread`). Needs connection to real notification data when available.
+
+5. **Department Officer Role Interface**:
+   - Role-specific screens and navigation for the `Department Officer` role once its Figma designs are supplied.

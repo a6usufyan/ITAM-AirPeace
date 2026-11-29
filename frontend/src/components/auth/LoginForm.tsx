@@ -21,7 +21,7 @@ export default function LoginForm() {
 
         try {
             await login(email, password);
-            navigate('/dashboard');
+            navigate('/');
         } catch (err: unknown) {
             if (axios.isAxiosError(err)) {
                 const status = err.response?.status;
