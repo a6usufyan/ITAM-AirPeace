@@ -11,7 +11,6 @@ import {
     ChevronDown,
     ChevronLeft,
     ImagePlus,
-    Sparkles,
 } from 'lucide-react';
 import { useStaffWorkspace } from '../../contexts/StaffWorkspaceContext';
 import {
@@ -83,17 +82,6 @@ export default function ReportMissingAssetDrawer() {
         closeReportMissing();
     };
 
-    const handleFillSample = () => {
-        setAssetName('Ipad Pro 12”');
-        setIncidentType('Suspected theft');
-        setLastKnownLocation('MCC Office');
-        setLastSeenDate('Nov 30, 2026');
-        setDescription(
-            'Left it on my desk in the office yesterday, didn’t see it on my desk, asked coworkers and my supervisor but no one has seen it.',
-        );
-        setDeclarationConfirmed(true);
-    };
-
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (!file) return;
@@ -157,17 +145,6 @@ export default function ReportMissingAssetDrawer() {
                     >
                         Report a Missing Asset
                     </h2>
-                    {!submitted && (
-                        <button
-                            type="button"
-                            className="fault-drawer__sample-btn"
-                            onClick={handleFillSample}
-                            title="Pre-fill with the Figma reference example"
-                        >
-                            <Sparkles size={13} />
-                            <span>Fill Sample</span>
-                        </button>
-                    )}
                 </header>
 
                 {submitted ? (

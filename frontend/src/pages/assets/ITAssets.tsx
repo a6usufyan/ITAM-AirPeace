@@ -12,8 +12,8 @@ import AssetTable from '../../components/assets/AssetTable';
 import AssetToolbar from '../../components/assets/AssetToolbar';
 import Button from '../../components/ui/Button';
 import KpiStatGrid, { type KpiStatItem } from '../../components/ui/KpiStatGrid';
+import { useStaffWorkspace } from '../../contexts/StaffWorkspaceContext';
 import {
-    mockAssets,
     TOTAL_ASSETS_COUNT,
     TOTAL_PAGES_COUNT,
 } from '../../data/mockAssets';
@@ -92,6 +92,13 @@ const ADMIN_ASSET_KPI_ITEMS: KpiStatItem[] = [
 const PAGE_SIZE = 17;
 
 export default function ITAssets() {
+    const {
+        adminAssets,
+        openAddAsset,
+        openImportAssets,
+        openAdminAssetDetail,
+    } = useStaffWorkspace();
+
     const [viewMode, setViewMode] = useState<ViewMode>('table');
     const [searchQuery, setSearchQuery] = useState('');
     const [sortBy, setSortBy] = useState<SortOption>('recents');
@@ -152,7 +159,7 @@ export default function ITAssets() {
     const filteredAndSortedAssets = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
 
-        const filtered = mockAssets.filter((asset) => {
+        const filtered = adminAssets.filter((asset) => {
             if (filters.status !== 'All' && asset.status !== filters.status) {
                 return false;
             }
@@ -218,7 +225,7 @@ export default function ITAssets() {
                     return b.updatedAtOrder - a.updatedAtOrder;
             }
         });
-    }, [searchQuery, filters, sortBy]);
+    }, [adminAssets, searchQuery, filters, sortBy]);
 
     // Reset to page 1 when filters or search change
     const handleSearchChange = (value: string) => {
@@ -299,6 +306,34 @@ export default function ITAssets() {
         );
     };
 
+    const handleExportCsv = () => {
+        const header = 'Asset ID,Serial No.,Asset Name,Category,Status,Assigned To,Location,Last Updated,Warranty,Condition';
+        const rows = filteredAndSortedAssets.map((a) =>
+            [
+                a.assetId,
+                a.serialNo,
+                `"${a.name.replace(/"/g, '""')}"`,
+                a.category,
+                a.status,
+                `"${(a.assignedTo?.name || 'Unassigned').replace(/"/g, '""')}"`,
+                `"${a.location.replace(/"/g, '""')}"`,
+                `"${a.lastUpdated}"`,
+                a.warranty,
+                a.condition,
+            ].join(','),
+        );
+        const blob = new Blob([[header, ...rows].join('\n')], {
+            type: 'text/csv;charset=utf-8;',
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'itam-assets-export.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+        setNoticeMessage(`Exported ${filteredAndSortedAssets.length} IT assets to CSV.`);
+    };
+
     return (
         <div className="it-assets-page">
             {/* Placeholder Notification Toast */}
@@ -325,7 +360,7 @@ export default function ITAssets() {
                     <Button
                         variant="outline-pill"
                         icon={<Plus size={16} strokeWidth={2} />}
-                        onClick={() => triggerPlaceholderAction('Add Asset')}
+                        onClick={openAddAsset}
                     >
                         Add Asset
                     </Button>
@@ -333,7 +368,7 @@ export default function ITAssets() {
                     <Button
                         variant="outline-pill"
                         icon={<ImportIcon />}
-                        onClick={() => triggerPlaceholderAction('Import Assets')}
+                        onClick={openImportAssets}
                     >
                         Import Assets
                     </Button>
@@ -341,7 +376,7 @@ export default function ITAssets() {
                     <Button
                         variant="outline-pill"
                         icon={<ExportIcon />}
-                        onClick={() => triggerPlaceholderAction('Export Assets')}
+                        onClick={handleExportCsv}
                     >
                         Export
                     </Button>
@@ -416,11 +451,13 @@ export default function ITAssets() {
                         <AssetTable
                             assets={paginatedAssets}
                             startIndex={(currentPage - 1) * PAGE_SIZE}
+                            onSelectAsset={openAdminAssetDetail}
                         />
                     ) : (
                         <AssetGrid
                             assets={paginatedAssets}
                             onActionFeedback={(msg) => setNoticeMessage(msg)}
+                            onSelectAsset={openAdminAssetDetail}
                         />
                     )}
                 </div>

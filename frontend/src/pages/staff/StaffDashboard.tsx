@@ -6,7 +6,7 @@ import {
     Laptop,
     Monitor,
     Mouse,
-    Radio,
+    RadioReceiver,
     Tablet,
     Package,
 } from 'lucide-react';
@@ -36,7 +36,7 @@ function CategoryIcon({ category }: { category: AssetCategory }) {
         case 'Tablet':
             return <Tablet {...props} />;
         case 'Radio':
-            return <Radio {...props} />;
+            return <RadioReceiver {...props} />;
         default:
             return <Package {...props} />;
     }
@@ -118,14 +118,23 @@ export default function StaffDashboard() {
         return ordered;
     }, [staffAssets]);
 
-    const recentAssets = useMemo(() => staffAssets.slice(0, 5), [staffAssets]);
+    const recentAssets = useMemo(
+        () =>
+            [...staffAssets]
+                .sort((a, b) => b.assignedOrder - a.assignedOrder)
+                .slice(0, 5),
+        [staffAssets],
+    );
     const recentMaintenance = useMemo(
-        () => maintenanceRequests.slice(0, 5),
+        () =>
+            [...maintenanceRequests]
+                .sort((a, b) => b.submittedOrder - a.submittedOrder)
+                .slice(0, 5),
         [maintenanceRequests],
     );
 
     // SVG Donut Chart geometry
-    const radius = 56;
+    const radius = 70;
     const circumference = 2 * Math.PI * radius;
     const total = Math.max(1, metrics.totalAssets);
     const maintenanceArc = (metrics.maintenanceCount / total) * circumference;
@@ -194,44 +203,44 @@ export default function StaffDashboard() {
                             {metrics.maintenanceCount}
                         </span>
                         <svg
-                            width="152"
-                            height="152"
-                            viewBox="0 0 152 152"
+                            width="176"
+                            height="176"
+                            viewBox="0 0 176 176"
                             className="staff-dash-donut-svg"
                             role="img"
                             aria-label={`${metrics.inUseCount} assets in use, ${metrics.maintenanceCount} under maintenance`}
                         >
                             <circle
-                                cx="76"
-                                cy="76"
+                                cx="88"
+                                cy="88"
                                 r={radius}
                                 fill="none"
                                 stroke="#f1f5f9"
-                                strokeWidth="18"
+                                strokeWidth="22"
                             />
                             {/* In Use (Green) */}
                             <circle
-                                cx="76"
-                                cy="76"
+                                cx="88"
+                                cy="88"
                                 r={radius}
                                 fill="none"
                                 stroke="#93f5a0"
-                                strokeWidth="18"
+                                strokeWidth="22"
                                 strokeDasharray={`${inUseArc} ${circumference}`}
                                 strokeDashoffset={-maintenanceArc}
-                                transform="rotate(-90 76 76)"
+                                transform="rotate(-90 88 88)"
                             />
                             {/* Under Maintenance (Amber/Yellow) */}
                             <circle
-                                cx="76"
-                                cy="76"
+                                cx="88"
+                                cy="88"
                                 r={radius}
                                 fill="none"
                                 stroke="#f5c249"
-                                strokeWidth="18"
+                                strokeWidth="22"
                                 strokeDasharray={`${maintenanceArc} ${circumference}`}
                                 strokeDashoffset={0}
-                                transform="rotate(-90 76 76)"
+                                transform="rotate(-90 88 88)"
                             />
                         </svg>
                         <span className="staff-dash-donut-label staff-dash-donut-label--bottom">

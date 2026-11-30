@@ -14,7 +14,11 @@ export default function Login() {
     if (user) {
         return (
             <Navigate
-                to={user.role === 'Staff' ? '/my-assets' : '/assets'}
+                to={
+                    user.role === 'Department Officer'
+                        ? '/officer/dashboard'
+                        : '/dashboard'
+                }
                 replace
             />
         );

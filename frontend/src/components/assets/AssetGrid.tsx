@@ -4,11 +4,13 @@ import AssetCard from './AssetCard';
 interface AssetGridProps {
     assets: Asset[];
     onActionFeedback: (message: string) => void;
+    onSelectAsset?: (asset: Asset) => void;
 }
 
 export default function AssetGrid({
     assets,
     onActionFeedback,
+    onSelectAsset,
 }: AssetGridProps) {
     if (assets.length === 0) {
         return (
@@ -26,6 +28,7 @@ export default function AssetGrid({
                         key={asset.id}
                         asset={asset}
                         onActionFeedback={onActionFeedback}
+                        onSelectAsset={onSelectAsset}
                     />
                 ))}
             </div>

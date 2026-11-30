@@ -8,11 +8,13 @@ import AssetStatusBadge from './AssetStatusBadge';
 interface AssetCardProps {
     asset: Asset;
     onActionFeedback: (message: string) => void;
+    onSelectAsset?: (asset: Asset) => void;
 }
 
 export default function AssetCard({
     asset,
     onActionFeedback,
+    onSelectAsset,
 }: AssetCardProps) {
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -61,9 +63,18 @@ export default function AssetCard({
     };
 
     return (
-        <article className="asset-card">
+        <article
+            className={`asset-card ${onSelectAsset ? 'asset-card--clickable' : ''}`}
+            onClick={
+                onSelectAsset ? () => onSelectAsset(asset) : undefined
+            }
+        >
             <div className="asset-card__media">
-                <div className="asset-card__menu-wrap" ref={menuRef}>
+                <div
+                    className="asset-card__menu-wrap"
+                    ref={menuRef}
+                    onClick={(e) => e.stopPropagation()}
+                >
                     <button
                         type="button"
                         className="asset-card__more-btn"
@@ -83,13 +94,17 @@ export default function AssetCard({
                                 role="menuitem"
                                 onClick={() => {
                                     setMenuOpen(false);
-                                    onActionFeedback(
-                                        `${displayName} (${asset.assetId}) • S/N: ${asset.serialNo} • Condition: ${asset.condition}`,
-                                    );
+                                    if (onSelectAsset) {
+                                        onSelectAsset(asset);
+                                    } else {
+                                        onActionFeedback(
+                                            `${displayName} (${asset.assetId}) • S/N: ${asset.serialNo} • Condition: ${asset.condition}`,
+                                        );
+                                    }
                                 }}
                             >
                                 <Eye size={14} />
-                                <span>Asset Summary</span>
+                                <span>View Details</span>
                             </button>
                             <button
                                 type="button"

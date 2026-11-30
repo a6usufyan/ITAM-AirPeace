@@ -1,19 +1,69 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ChevronDown, ChevronLeft, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronLeft } from 'lucide-react';
 import { useStaffWorkspace } from '../../contexts/StaffWorkspaceContext';
-import {
-    ASSIGNABLE_ASSETS,
-    ASSIGNABLE_DEPARTMENTS,
-    ASSIGNABLE_PERSONNEL,
-} from '../../data/mockAssignments';
+import { computeInitials, pickAvatarColor } from '../../lib/itamApi';
 import type { AssignmentRecord } from '../../types/asset';
 import DrawerSuccessState from '../ui/DrawerSuccessState';
 
 type AssignmentTargetType = 'Personnel' | 'Department';
 
 export default function NewAssignmentDrawer() {
-    const { newAssignmentOpen, closeNewAssignment, addAssignment } =
-        useStaffWorkspace();
+    const {
+        activeRole,
+        officerDepartment,
+        newAssignmentOpen,
+        newAssignmentPreselect,
+        closeNewAssignment,
+        addAssignment,
+        adminAssets,
+        employees,
+        departments,
+    } = useStaffWorkspace();
+
+    const isDeptOfficer = activeRole === 'Department Officer';
+
+    const livePersonnel = useMemo(
+        () =>
+            employees
+                .filter((u) => u.is_active)
+                .map((u) => ({
+                    id: u.id,
+                    name: u.name,
+                    employeeId: u.employee_number || `EMP-${u.id}`,
+                    department: u.department?.name || 'Unassigned',
+                    location: 'Lagos HQ — Ikeja',
+                    initials: computeInitials(u.name),
+                    avatarColor: pickAvatarColor(u.id),
+                })),
+        [employees],
+    );
+
+    const liveDepartments = useMemo(
+        () =>
+            departments.map((d) => {
+                const officer = employees.find(
+                    (e) =>
+                        e.role?.name === 'Department Officer' &&
+                        e.department?.id === d.id,
+                );
+                return {
+                    id: d.id,
+                    name: d.name,
+                    officer: officer?.name || 'Department Officer',
+                    location: d.description || `${d.code} Operations`,
+                };
+            }),
+        [departments, employees],
+    );
+
+    const scopedPersonnel = useMemo(() => {
+        if (!isDeptOfficer) return livePersonnel;
+        const matched = livePersonnel.filter(
+            (p) =>
+                p.department.toLowerCase() === officerDepartment.toLowerCase(),
+        );
+        return matched.length > 0 ? matched : livePersonnel;
+    }, [isDeptOfficer, officerDepartment, livePersonnel]);
 
     const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -24,39 +74,74 @@ export default function NewAssignmentDrawer() {
     const [submittedAssignment, setSubmittedAssignment] =
         useState<AssignmentRecord | null>(null);
 
+    const availableAssets = useMemo(() => {
+        return adminAssets
+            .filter((a) => a.status === 'Unassigned')
+            .map((a) => ({
+                id: a.id,
+                name: a.name,
+                label: `${a.name} (${a.assetId})`,
+                category: a.category,
+                currentStatus: a.status,
+                serialNo: a.serialNo,
+                currentLocation: a.location,
+            }));
+    }, [adminAssets]);
+
     useEffect(() => {
         const dialog = dialogRef.current;
         if (!dialog) return;
 
         if (newAssignmentOpen && !dialog.open) {
+            if (newAssignmentPreselect?.targetType) {
+                setAssignmentType(newAssignmentPreselect.targetType);
+            }
+            if (newAssignmentPreselect?.preselectedAsset) {
+                const matched = availableAssets.find(
+                    (a) =>
+                        a.label === newAssignmentPreselect.preselectedAsset ||
+                        a.name === newAssignmentPreselect.preselectedAsset,
+                );
+                setSelectedAssetName(
+                    matched?.label || newAssignmentPreselect.preselectedAsset,
+                );
+            }
+            if (newAssignmentPreselect?.preselectedTarget) {
+                setSelectedTargetName(newAssignmentPreselect.preselectedTarget);
+            }
             dialog.showModal();
         } else if (!newAssignmentOpen && dialog.open) {
             dialog.close();
         }
-    }, [newAssignmentOpen]);
+    }, [newAssignmentOpen, newAssignmentPreselect, availableAssets]);
 
     const selectedAsset = useMemo(
-        () => ASSIGNABLE_ASSETS.find((a) => a.name === selectedAssetName) || null,
-        [selectedAssetName],
+        () =>
+            availableAssets.find(
+                (a) =>
+                    a.label === selectedAssetName ||
+                    a.name === selectedAssetName,
+            ) || null,
+        [availableAssets, selectedAssetName],
     );
 
     const selectedPersonnel = useMemo(
         () =>
             assignmentType === 'Personnel'
-                ? ASSIGNABLE_PERSONNEL.find((p) => p.name === selectedTargetName) ||
+                ? livePersonnel.find((p) => p.name === selectedTargetName) ||
                   null
                 : null,
-        [assignmentType, selectedTargetName],
+        [assignmentType, selectedTargetName, livePersonnel],
     );
 
     const selectedDepartment = useMemo(
         () =>
             assignmentType === 'Department'
-                ? ASSIGNABLE_DEPARTMENTS.find(
+                ? liveDepartments.find(
                       (d) => d.name === selectedTargetName,
                   ) || null
                 : null,
-        [assignmentType, selectedTargetName],
+        [assignmentType, selectedTargetName, liveDepartments],
     );
 
     const resetForm = () => {
@@ -77,16 +162,6 @@ export default function NewAssignmentDrawer() {
         setSelectedTargetName('');
     };
 
-    const handleFillSample = () => {
-        if (assignmentType === 'Personnel') {
-            setSelectedAssetName('Lenovo ThinkPad E14');
-            setSelectedTargetName('Mubarak Lawan');
-        } else {
-            setSelectedAssetName('HP LaserJet Pro M225');
-            setSelectedTargetName('Ground Ops Dept.');
-        }
-    };
-
     const isFormValid =
         selectedAsset !== null &&
         (selectedPersonnel !== null || selectedDepartment !== null);
@@ -97,6 +172,8 @@ export default function NewAssignmentDrawer() {
 
         if (assignmentType === 'Personnel' && selectedPersonnel) {
             const created = addAssignment({
+                assetId: selectedAsset.id,
+                userId: selectedPersonnel.id,
                 assetName: selectedAsset.name,
                 serialNo: selectedAsset.serialNo,
                 assignedTo: {
@@ -111,6 +188,7 @@ export default function NewAssignmentDrawer() {
             setSubmittedAssignment(created);
         } else if (assignmentType === 'Department' && selectedDepartment) {
             const created = addAssignment({
+                assetId: selectedAsset.id,
                 assetName: selectedAsset.name,
                 serialNo: selectedAsset.serialNo,
                 assignedTo: {
@@ -152,17 +230,6 @@ export default function NewAssignmentDrawer() {
                     >
                         New Assignment
                     </h2>
-                    {!submittedAssignment && (
-                        <button
-                            type="button"
-                            className="fault-drawer__sample-btn"
-                            onClick={handleFillSample}
-                            title="Pre-fill with a sample assignment"
-                        >
-                            <Sparkles size={13} />
-                            <span>Fill Sample</span>
-                        </button>
-                    )}
                 </header>
 
                 {submittedAssignment ? (
@@ -202,23 +269,25 @@ export default function NewAssignmentDrawer() {
                                 >
                                     Personnel
                                 </button>
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={
-                                        assignmentType === 'Department'
-                                    }
-                                    className={`drawer-type-tab ${
-                                        assignmentType === 'Department'
-                                            ? 'is-active'
-                                            : ''
-                                    }`}
-                                    onClick={() =>
-                                        handleTypeChange('Department')
-                                    }
-                                >
-                                    Department
-                                </button>
+                                {isDeptOfficer ? null : (
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={
+                                            assignmentType === 'Department'
+                                        }
+                                        className={`drawer-type-tab ${
+                                            assignmentType === 'Department'
+                                                ? 'is-active'
+                                                : ''
+                                        }`}
+                                        onClick={() =>
+                                            handleTypeChange('Department')
+                                        }
+                                    >
+                                        Department
+                                    </button>
+                                )}
                             </div>
                         </div>
 
@@ -254,12 +323,12 @@ export default function NewAssignmentDrawer() {
                                         <option value="" disabled>
                                             Asset
                                         </option>
-                                        {ASSIGNABLE_ASSETS.map((asset) => (
+                                        {availableAssets.map((asset) => (
                                             <option
-                                                key={asset.name}
-                                                value={asset.name}
+                                                key={asset.id}
+                                                value={asset.label}
                                             >
-                                                {asset.name}
+                                                {asset.label}
                                             </option>
                                         ))}
                                     </select>
@@ -376,20 +445,18 @@ export default function NewAssignmentDrawer() {
                                             Assign To
                                         </option>
                                         {assignmentType === 'Personnel'
-                                            ? ASSIGNABLE_PERSONNEL.map(
-                                                  (person) => (
-                                                      <option
-                                                          key={person.name}
-                                                          value={person.name}
-                                                      >
-                                                          {person.name}
-                                                      </option>
-                                                  ),
-                                              )
-                                            : ASSIGNABLE_DEPARTMENTS.map(
+                                            ? scopedPersonnel.map((person) => (
+                                                  <option
+                                                      key={person.id}
+                                                      value={person.name}
+                                                  >
+                                                      {person.name} ({person.department})
+                                                  </option>
+                                              ))
+                                            : liveDepartments.map(
                                                   (dept) => (
                                                       <option
-                                                          key={dept.name}
+                                                          key={dept.id}
                                                           value={dept.name}
                                                       >
                                                           {dept.name}

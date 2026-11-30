@@ -8,11 +8,13 @@ import {
 interface AssetTableProps {
     assets: Asset[];
     startIndex?: number;
+    onSelectAsset?: (asset: Asset) => void;
 }
 
 export default function AssetTable({
     assets,
     startIndex = 0,
+    onSelectAsset,
 }: AssetTableProps) {
     if (assets.length === 0) {
         return (
@@ -69,7 +71,15 @@ export default function AssetTable({
                 </thead>
                 <tbody>
                     {assets.map((asset, index) => (
-                        <tr key={asset.id}>
+                        <tr
+                            key={asset.id}
+                            className={onSelectAsset ? 'asset-table__row--clickable' : ''}
+                            onClick={
+                                onSelectAsset
+                                    ? () => onSelectAsset(asset)
+                                    : undefined
+                            }
+                        >
                             <td className="col-index">
                                 {startIndex + index + 1}
                             </td>

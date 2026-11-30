@@ -75,4 +75,24 @@ public function activityLogs(): HasMany
 {
     return $this->hasMany(ActivityLog::class);
 }
+
+public function assetRequests(): HasMany
+{
+    return $this->hasMany(AssetRequest::class, 'requested_by');
+}
+
+public function reviewedAssetRequests(): HasMany
+{
+    return $this->hasMany(AssetRequest::class, 'reviewed_by');
+}
+
+public function reportedMissingAssetReports(): HasMany
+{
+    return $this->hasMany(MissingAssetReport::class, 'reported_by');
+}
+
+public function handledMissingAssetReports(): HasMany
+{
+    return $this->hasMany(MissingAssetReport::class, 'handled_by');
+}
 }

@@ -4,10 +4,12 @@ use App\Http\Controllers\Api\ActivityLogController;
 use App\Http\Controllers\Api\AssetAssignmentController;
 use App\Http\Controllers\Api\AssetCategoryController;
 use App\Http\Controllers\Api\AssetController;
+use App\Http\Controllers\Api\AssetRequestController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DepartmentController;
 use App\Http\Controllers\Api\MaintenanceLogController;
 use App\Http\Controllers\Api\MaintenanceRequestController;
+use App\Http\Controllers\Api\MissingAssetReportController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
@@ -135,6 +137,28 @@ Route::middleware('auth:sanctum')->group(function () {
             '/maintenance-requests/{maintenanceRequest}/logs',
             [MaintenanceLogController::class, 'store']
         );
+    });
+
+    // --- Asset Requests (New Asset & Replacement Requests) ---
+    // - Staff, Department Officers, and Admin can submit and view permitted asset requests.
+    // - Only Admin can review and update asset request status and review notes.
+    Route::get('/asset-requests', [AssetRequestController::class, 'index']);
+    Route::post('/asset-requests', [AssetRequestController::class, 'store']);
+    Route::get('/asset-requests/{assetRequest}', [AssetRequestController::class, 'show']);
+    Route::middleware('role:Admin')->group(function () {
+        Route::put('/asset-requests/{assetRequest}', [AssetRequestController::class, 'update']);
+        Route::patch('/asset-requests/{assetRequest}', [AssetRequestController::class, 'update']);
+    });
+
+    // --- Missing Asset Incident Reports ---
+    // - Staff, Department Officers, and Admin can report missing assets and view permitted reports.
+    // - Only Admin can update investigation/resolution status and notes.
+    Route::get('/missing-asset-reports', [MissingAssetReportController::class, 'index']);
+    Route::post('/missing-asset-reports', [MissingAssetReportController::class, 'store']);
+    Route::get('/missing-asset-reports/{missingAssetReport}', [MissingAssetReportController::class, 'show']);
+    Route::middleware('role:Admin')->group(function () {
+        Route::put('/missing-asset-reports/{missingAssetReport}', [MissingAssetReportController::class, 'update']);
+        Route::patch('/missing-asset-reports/{missingAssetReport}', [MissingAssetReportController::class, 'update']);
     });
 
     // --- System Activity & Audit Logs (Admin only) ---

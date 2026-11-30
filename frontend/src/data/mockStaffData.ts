@@ -384,6 +384,10 @@ export const initialStaffAssetRequests: StaffAssetRequest[] = [
         dateSubmitted: 'Oct 5, 2026',
         detailDateSubmitted: 'Nov 20, 2026',
         submittedOrder: 3,
+        requesterName: 'Mubarak Lawan',
+        requesterDepartment: 'MCC Dept.',
+        clearedByDeptOfficer: true,
+        adminDecision: 'Pending',
         specification:
             'HP ProOne G11 All-in-one desktop minimum 16gb ram, 512gb memory.',
         justification:
@@ -428,6 +432,10 @@ export const initialStaffAssetRequests: StaffAssetRequest[] = [
         dateSubmitted: 'Aug 15, 2026',
         detailDateSubmitted: 'Aug 15, 2026',
         submittedOrder: 2,
+        requesterName: 'Mubarak Lawan',
+        requesterDepartment: 'MCC Dept.',
+        clearedByDeptOfficer: true,
+        adminDecision: 'Resolved',
         replacementFor: 'Dell Latitude 5540',
         reasonForReplacement:
             'Persistent faults at different unpredictable times',
@@ -443,7 +451,7 @@ export const initialStaffAssetRequests: StaffAssetRequest[] = [
             },
             {
                 id: 'ar2-4',
-                title: 'Acquisition in Progress',
+                title: 'Asset Allocation in Progress',
                 actor: 'Stanley Ugwueze',
                 roleLabel: 'admin',
                 date: 'Aug 18, 2026',
@@ -485,6 +493,10 @@ export const initialStaffAssetRequests: StaffAssetRequest[] = [
         dateSubmitted: 'May 27, 2025',
         detailDateSubmitted: 'May 27, 2025',
         submittedOrder: 1,
+        requesterName: 'Mubarak Lawan',
+        requesterDepartment: 'MCC Dept.',
+        clearedByDeptOfficer: true,
+        adminDecision: 'Resolved',
         replacementFor: 'Motorola K9',
         reasonForReplacement:
             'Battery pack no longer holds charge during ramp operations',

@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
+import AddAssetDrawer from '../assets/AddAssetDrawer';
+import AdminAssetDetailDrawer from '../assets/AdminAssetDetailDrawer';
+import ImportAssetsDrawer from '../assets/ImportAssetsDrawer';
+import AdminAssetRequestsDrawer from '../assignments/AdminAssetRequestsDrawer';
+import AssignmentDetailDrawer from '../assignments/AssignmentDetailDrawer';
 import NewAssignmentDrawer from '../assignments/NewAssignmentDrawer';
+import AdminMissingReportsDrawer from '../maintenance/AdminMissingReportsDrawer';
 import MaintenanceRequestDetailDrawer from '../staff/MaintenanceRequestDetailDrawer';
 import ReportFaultDrawer from '../staff/ReportFaultDrawer';
 import ReportMissingAssetDrawer from '../staff/ReportMissingAssetDrawer';
@@ -40,6 +46,12 @@ export default function AppLayout() {
             <StaffAssetDetailDrawer />
             <MaintenanceRequestDetailDrawer />
             <NewAssignmentDrawer />
+            <AssignmentDetailDrawer />
+            <AdminAssetRequestsDrawer />
+            <AdminMissingReportsDrawer />
+            <AddAssetDrawer />
+            <AdminAssetDetailDrawer />
+            <ImportAssetsDrawer />
         </div>
     );
 }

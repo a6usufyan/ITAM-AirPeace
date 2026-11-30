@@ -145,6 +145,39 @@ const ADMIN_NAV_ITEMS: SidebarNavItem[] = [
     },
 ];
 
+const OFFICER_NAV_ITEMS: SidebarNavItem[] = [
+    {
+        id: 'officer-dashboard',
+        label: 'Dashboard',
+        path: '/officer/dashboard',
+        icon: <DashboardIcon />,
+    },
+    {
+        id: 'officer-assets',
+        label: 'Departmental Assets',
+        path: '/officer/assets',
+        icon: <ItAssetsIcon />,
+    },
+    {
+        id: 'officer-assignments',
+        label: 'Assignments',
+        path: '/officer/assignments',
+        icon: <AssignmentsIcon />,
+    },
+    {
+        id: 'officer-maintenance',
+        label: 'Maintenance',
+        path: '/officer/maintenance',
+        icon: <MaintenanceIcon />,
+    },
+    {
+        id: 'officer-reports',
+        label: 'Reports',
+        path: '/officer/reports',
+        icon: <ReportsIcon />,
+    },
+];
+
 const STAFF_NAV_ITEMS: SidebarNavItem[] = [
     {
         id: 'dashboard',
@@ -182,12 +215,21 @@ export default function Sidebar({
     const { activeRole } = useStaffWorkspace();
     const location = useLocation();
 
-    const isStaffView =
-        activeRole === 'Staff' ||
-        location.pathname.startsWith('/my-assets') ||
-        location.pathname.startsWith('/maintenance-requests');
+    const isOfficerView =
+        activeRole === 'Department Officer' ||
+        location.pathname.startsWith('/officer/');
 
-    const navItems = isStaffView ? STAFF_NAV_ITEMS : ADMIN_NAV_ITEMS;
+    const isStaffView =
+        !isOfficerView &&
+        (activeRole === 'Staff' ||
+            location.pathname.startsWith('/my-assets') ||
+            location.pathname.startsWith('/maintenance-requests'));
+
+    const navItems = isOfficerView
+        ? OFFICER_NAV_ITEMS
+        : isStaffView
+          ? STAFF_NAV_ITEMS
+          : ADMIN_NAV_ITEMS;
 
     return (
         <>

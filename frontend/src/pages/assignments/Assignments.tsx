@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+    ClipboardList,
     Info,
     MoreHorizontal,
     Plus,
@@ -66,7 +67,18 @@ const BASE_RETURNED = 1702;
 const BASE_RECENT = 201;
 
 export default function Assignments() {
-    const { assignments, openNewAssignment } = useStaffWorkspace();
+    const {
+        assignments,
+        staffAssetRequests,
+        openNewAssignment,
+        openAssignmentDetail,
+        openAdminAssetRequests,
+    } = useStaffWorkspace();
+
+    const pendingAssetRequestCount = useMemo(
+        () => staffAssetRequests.filter((r) => r.status === 'Pending').length,
+        [staffAssetRequests],
+    );
 
     const [searchQuery, setSearchQuery] = useState('');
     const [sortBy, setSortBy] = useState<SortOption>('recents');
@@ -254,6 +266,35 @@ export default function Assignments() {
         setCurrentPage(1);
     };
 
+    const handleExportCsv = () => {
+        const header = 'Assign. ID,Serial No.,Asset Name,Assigned To,Department,Location,Assign. Date,Assigned By,Status';
+        const rows = filteredAssignments.map((item) =>
+            [
+                item.assignId,
+                item.serialNo,
+                `"${item.assetName.replace(/"/g, '""')}"`,
+                `"${item.assignedTo.name.replace(/"/g, '""')}"`,
+                `"${item.department.replace(/"/g, '""')}"`,
+                `"${item.location.replace(/"/g, '""')}"`,
+                `"${item.assignDate}"`,
+                `"${item.assignedBy.name.replace(/"/g, '""')}"`,
+                item.status,
+            ].join(','),
+        );
+        const blob = new Blob([[header, ...rows].join('\n')], {
+            type: 'text/csv;charset=utf-8;',
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'itam-assignments-export.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+        setNoticeMessage(
+            `Exported ${filteredAssignments.length} assignments to CSV.`,
+        );
+    };
+
     const triggerPlaceholderAction = (featureName: string) => {
         setMoreOptionsOpen(false);
         setNoticeMessage(
@@ -290,17 +331,32 @@ export default function Assignments() {
                     <Button
                         variant="outline-pill"
                         icon={<Plus size={16} strokeWidth={2} />}
-                        onClick={openNewAssignment}
+                        onClick={() => openNewAssignment()}
                     >
                         New Assignment
                     </Button>
 
                     <Button
                         variant="outline-pill"
+                        className="staff-requests-btn"
+                        icon={<ClipboardList size={15} strokeWidth={1.9} />}
+                        onClick={() => openAdminAssetRequests()}
+                    >
+                        View Asset Requests
+                        {pendingAssetRequestCount > 0 && (
+                            <span
+                                className="staff-requests-btn__badge"
+                                aria-label={`${pendingAssetRequestCount} pending asset requests`}
+                            >
+                                {pendingAssetRequestCount}
+                            </span>
+                        )}
+                    </Button>
+
+                    <Button
+                        variant="outline-pill"
                         icon={<ExportIcon />}
-                        onClick={() =>
-                            triggerPlaceholderAction('Export Assignments')
-                        }
+                        onClick={handleExportCsv}
                     >
                         Export
                     </Button>
@@ -575,7 +631,24 @@ export default function Assignments() {
                                 </thead>
                                 <tbody>
                                     {paginatedAssignments.map((item, idx) => (
-                                        <tr key={`${item.id}-${idx}`}>
+                                        <tr
+                                            key={`${item.id}-${idx}`}
+                                            className="is-clickable-row"
+                                            tabIndex={0}
+                                            onClick={() =>
+                                                openAssignmentDetail(item)
+                                            }
+                                            onKeyDown={(e) => {
+                                                if (
+                                                    e.key === 'Enter' ||
+                                                    e.key === ' '
+                                                ) {
+                                                    e.preventDefault();
+                                                    openAssignmentDetail(item);
+                                                }
+                                            }}
+                                            aria-label={`View details for assignment ${item.assignId}, ${item.assetName}`}
+                                        >
                                             <td className="col-index">
                                                 {(currentPage - 1) * PAGE_SIZE +
                                                     idx +

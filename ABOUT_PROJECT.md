@@ -60,17 +60,21 @@ There are three roles:
 - Views assets assigned to them.
 - Reports faults involving assigned IT assets.
 - Tracks their maintenance requests.
-- May submit asset requests or missing-asset reports **only if these workflows are included and validated/approved**.
+- Submits new or replacement IT asset requests and tracks their request status (approved prototype workflow).
+- Submits missing-asset incident reports for assigned IT assets (approved prototype workflow).
 - Cannot manage the organisation-wide asset register, allocate assets, manage employee accounts or edit official maintenance records.
 
 Enforce access restrictions on the backend as well as in the UI. Hiding navigation items is not sufficient authorization.
 
 ## 4. Proposed workflows vs. confirmed requirements
 
-The following are design proposals discussed for the prototype and must not be represented as confirmed Air Peace policy unless validated by case-study evidence:
+The following prototype workflows have been **approved by the project owner** for implementation in the application (with dedicated backend tables and API endpoints), while still remaining clearly distinguished from confirmed Air Peace internal policy unless validated by case-study evidence:
 
-- Staff requesting new or replacement assets.
-- Missing-asset incident reporting and investigation statuses.
+- Staff requesting new or replacement IT assets (`asset_requests`).
+- Missing-asset incident reporting and investigation tracking (`missing_asset_reports`).
+
+The following details remain design proposals and must not be represented as confirmed Air Peace policy unless validated by case-study evidence:
+
 - Exact maintenance-request status transitions.
 - Specific asset-request approval/fulfilment stages.
 - Return condition checklists, required return locations or return policies.
@@ -169,6 +173,8 @@ The current schema includes these tables:
 7. `maintenance_requests`
 8. `maintenance_logs`
 9. `activity_logs`
+10. `asset_requests`
+11. `missing_asset_reports`
 
 The database name and credentials are local configuration details; never expose or request secrets.
 
@@ -182,9 +188,10 @@ The database name and credentials are local configuration details; never expose 
 - Historical assignments must be retained.
 - Employee accounts are manually registered by Admin.
 - Maintenance requests include reporter and handler references where applicable.
+- Asset requests (`asset_requests`) and missing-asset incident reports (`missing_asset_reports`) preserve requester/reporter, department context, and Admin reviewer/handler references.
 - Activity logs preserve relevant actions.
 
-Do not assume that every future feature has a database table. For example, an asset-request or missing-asset-report workflow would require requirements confirmation and schema work.
+Do not assume that unapproved future features have database tables without requirements confirmation and schema work.
 
 ## 10. UI and design direction
 

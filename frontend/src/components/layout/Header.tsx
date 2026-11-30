@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
     Bell,
+    Building2,
     LogOut,
     Menu,
-    Repeat,
     Shield,
     User as UserIcon,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { useStaffWorkspace } from '../../contexts/StaffWorkspaceContext';
+import {
+    useStaffWorkspace,
+    type WorkspaceRole,
+} from '../../contexts/StaffWorkspaceContext';
 
 function getInitials(name: string): string {
     const parts = name.trim().split(/\s+/);
@@ -24,7 +27,7 @@ interface HeaderProps {
 
 export default function Header({ onMobileMenuToggle }: HeaderProps) {
     const { user, logout } = useAuth();
-    const { activeRole, setRoleOverride } = useStaffWorkspace();
+    const { activeRole, officerDepartment } = useStaffWorkspace();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -34,25 +37,31 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
     const notifRef = useRef<HTMLDivElement>(null);
     const profileRef = useRef<HTMLDivElement>(null);
 
+    const isOfficerView =
+        activeRole === 'Department Officer' ||
+        location.pathname.startsWith('/officer/');
+
     const isStaffView =
-        activeRole === 'Staff' ||
-        location.pathname.startsWith('/my-assets') ||
-        location.pathname.startsWith('/maintenance-requests');
+        !isOfficerView &&
+        (activeRole === 'Staff' ||
+            location.pathname.startsWith('/my-assets') ||
+            location.pathname.startsWith('/maintenance-requests'));
 
-    // Use the logged-in user's real name; if previewing Staff UI from an Admin account, show the Staff persona or current user
-    const displayName =
-        isStaffView && user?.role !== 'Staff'
-            ? 'Mubarak Lawan'
-            : user?.name || (isStaffView ? 'Mubarak Lawan' : 'Stanley Ugwueze');
+    const displayRole: WorkspaceRole = isOfficerView
+        ? 'Department Officer'
+        : isStaffView
+          ? 'Staff'
+          : 'Admin';
 
+    const displayName = user?.name || 'ITAM User';
     const displayInitials = getInitials(displayName);
-    const displayRole = isStaffView ? 'Staff' : activeRole;
-    const displayEmail =
-        isStaffView && user?.role !== 'Staff'
-            ? 'mubarak.lawan@flyairpeace.com'
-            : user?.email || 'admin@flyairpeace.com';
+    const displayEmail = user?.email || '';
 
-    const avatarBgColor = isStaffView ? '#f58220' : '#0088cc';
+    const avatarBgColor = isOfficerView
+        ? '#0f766e'
+        : isStaffView
+          ? '#f58220'
+          : '#0088cc';
 
     useEffect(() => {
         const handleOutsideClick = (event: MouseEvent) => {
@@ -85,19 +94,8 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
         };
     }, []);
 
-    const handleSwitchWorkspace = (targetRole: 'Admin' | 'Staff') => {
-        setProfileOpen(false);
-        setRoleOverride(targetRole);
-        if (targetRole === 'Staff') {
-            navigate('/my-assets');
-        } else {
-            navigate('/assets');
-        }
-    };
-
     const handleLogout = async () => {
         setProfileOpen(false);
-        setRoleOverride(null);
         await logout();
         navigate('/login');
     };
@@ -113,6 +111,16 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
                 >
                     <Menu size={20} />
                 </button>
+
+                {isOfficerView && (
+                    <div
+                        className="header-dept-pill"
+                        aria-label={`Department scope: ${officerDepartment}`}
+                    >
+                        <Building2 size={14} strokeWidth={2} />
+                        <span>{officerDepartment}</span>
+                    </div>
+                )}
             </div>
 
             <div className="app-header__right">
@@ -193,23 +201,6 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
                                 <span>Role: {displayRole}</span>
                             </div>
                             <div className="profile-menu__divider" />
-                            <button
-                                type="button"
-                                className="profile-menu__item"
-                                role="menuitem"
-                                onClick={() =>
-                                    handleSwitchWorkspace(
-                                        isStaffView ? 'Admin' : 'Staff',
-                                    )
-                                }
-                            >
-                                <Repeat size={15} />
-                                <span>
-                                    {isStaffView
-                                        ? 'Switch to Admin View'
-                                        : 'Switch to Staff View'}
-                                </span>
-                            </button>
                             <button
                                 type="button"
                                 className="profile-menu__item"

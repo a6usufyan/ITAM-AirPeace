@@ -3225,8 +3225,8 @@ select {
 
 .staff-dash-donut-wrap {
     position: relative;
-    width: 184px;
-    height: 176px;
+    width: 200px;
+    height: 188px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3245,13 +3245,13 @@ select {
 }
 
 .staff-dash-donut-label--top {
-    top: 8px;
-    right: 16px;
+    top: 6px;
+    right: 12px;
 }
 
 .staff-dash-donut-label--bottom {
-    bottom: 24px;
-    left: 6px;
+    bottom: 28px;
+    left: 0;
 }
 
 .staff-dash-kpi-grid {
@@ -3260,10 +3260,23 @@ select {
     gap: 16px;
 }
 
+.staff-dash-kpi-grid .kpi-stat-card {
+    padding: 20px 24px 22px;
+}
+
+.staff-dash-kpi-grid .kpi-stat-card__label {
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.staff-dash-kpi-grid .kpi-stat-card__value {
+    font-size: 36px;
+}
+
 /* Bottom 3-Column Row */
 .staff-dash-bottom {
     display: grid;
-    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.14fr) minmax(0, 1.14fr);
+    grid-template-columns: minmax(220px, 0.68fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px;
     align-items: stretch;
 }
@@ -3278,7 +3291,7 @@ select {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 4px;
+    padding: 13px 4px;
     border-bottom: 1px solid #f1f5f9;
     font-size: 13px;
 }
@@ -3315,7 +3328,7 @@ select {
 }
 
 .staff-dash-mini-table-wrap {
-    margin-top: 16px;
+    margin-top: 20px;
     overflow-x: auto;
     flex: 1;
 }
@@ -3337,7 +3350,7 @@ select {
 }
 
 .staff-dash-mini-table td {
-    padding: 11px 8px 11px 0;
+    padding: 13px 8px 13px 0;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
 }
@@ -3374,6 +3387,12 @@ select {
     justify-content: center;
 }
 
+@media (min-width: 1181px) {
+    .staff-dash-bottom {
+        min-height: 420px;
+    }
+}
+
 @media (max-width: 1180px) {
     .staff-dash-top {
         grid-template-columns: 1fr;
@@ -3401,4 +3420,622 @@ select {
     .asset-requests-grid {
         grid-template-columns: 1fr;
     }
+}
+
+
+/* =========================================================
+   GROUP 1: IMPORT ASSETS DRAWER STYLES
+   ========================================================= */
+.import-guidance-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--color-bg-hover);
+    border: 1px solid var(--color-border);
+    margin-bottom: 16px;
+}
+
+.import-guidance-box__text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+.import-guidance-box__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.import-guidance-box__link:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+.import-file-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.import-preview-section {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.import-preview-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.import-preview-summary__valid {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.import-preview-summary__skipped {
+    font-weight: 500;
+    color: var(--badge-orange-text);
+}
+
+.import-preview-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-bg-surface);
+}
+
+.import-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.import-preview-table th {
+    text-align: left;
+    padding: 9px 10px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    background: var(--color-bg-hover);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+.import-preview-table td {
+    padding: 8px 10px;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+.import-preview-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =========================================================
+   GROUP 1B: ADMIN ASSET DETAIL & CLICKABLE ROWS/CARDS
+   ========================================================= */
+.asset-table__row--clickable {
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+}
+
+.asset-table__row--clickable:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.asset-card--clickable {
+    cursor: pointer;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.asset-card--clickable:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.admin-asset-history {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.admin-asset-history__empty {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.drawer-inline-confirm {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--badge-orange-bg);
+    border: 1px solid rgba(217, 93, 22, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.drawer-inline-confirm__title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--badge-orange-text);
+}
+
+.drawer-inline-confirm__text {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+}
+
+.drawer-inline-confirm__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.drawer-inline-confirm__danger {
+    background: var(--badge-red-text);
+    border-color: var(--badge-red-text);
+    color: #ffffff;
+}
+
+.drawer-inline-confirm__danger:hover {
+    opacity: 0.92;
+}
+
+
+/* =========================================================
+   GROUP 1C: ADMIN ASSET REQUESTS REVIEW DRAWER
+   ========================================================= */
+.admin-requests-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.admin-requests-filter-chip {
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-surface);
+    color: var(--color-text-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.admin-requests-filter-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.admin-requests-filter-chip.is-active {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.asset-request-card__requester {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.admin-request-review-box {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.admin-request-reject-btn:hover {
+    border-color: var(--badge-red-text);
+    color: var(--badge-red-text);
+    background: var(--badge-red-bg);
+}
+
+
+/* =========================================================
+   GROUP 2A: ADMIN DASHBOARD EXTENSIONS
+   ========================================================= */
+.admin-dash-legend {
+    flex-wrap: wrap;
+    row-gap: 8px;
+}
+
+.staff-dash-legend__dot--grey {
+    background: #cbd5e1;
+}
+
+.staff-dash-legend__dot--blue {
+    background: #60a5fa;
+}
+
+.staff-dash-legend__dot--red {
+    background: #f87171;
+}
+
+.kpi-stat-card--clickable {
+    cursor: pointer;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.kpi-stat-card--clickable:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(15, 98, 254, 0.06);
+}
+
+
+/* =========================================================
+   GROUP 2B: ADMIN MAINTENANCE LOGS SECTION
+   ========================================================= */
+.maintenance-logs-section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.maintenance-logs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.maintenance-log-item {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-hover);
+}
+
+.maintenance-log-item__text {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+}
+
+.maintenance-log-item__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.maintenance-log-form {
+    margin-top: 6px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.maintenance-log-form__heading {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.maintenance-log-form__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+/* =========================================================
+   GROUP 3A: REUSABLE PAGE TAB BAR (ORGANIZATION & SETTINGS)
+   ========================================================= */
+.page-tabs-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 22px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.page-tab-btn {
+    position: relative;
+    padding: 10px 14px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.14s ease;
+}
+
+.page-tab-btn:hover {
+    color: var(--color-text-primary);
+}
+
+.page-tab-btn.is-active {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.page-tab-btn.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-primary);
+    border-radius: 2px 2px 0 0;
+}
+
+
+/* =========================================================
+   GROUP 3B: REPORTS & ANALYTICS STYLES
+   ========================================================= */
+.reports-range-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-surface);
+}
+
+.reports-range-wrap__icon {
+    color: var(--color-text-secondary);
+}
+
+.reports-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.reports-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.reports-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.reports-card__period {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.reports-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reports-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reports-bar-row__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.reports-bar-row__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.reports-bar-row__value {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.reports-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-muted);
+    overflow: hidden;
+}
+
+.reports-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.25s ease;
+}
+
+.reports-split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.reports-split-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reports-split-col__title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.reports-metric-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reports-metric-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--color-bg-hover);
+    font-size: 13px;
+    color: var(--color-text-primary);
+}
+
+.reports-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+    .reports-analytics-grid,
+    .reports-split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   GROUP 3C: ADMIN SETTINGS STYLES
+   ========================================================= */
+.settings-inline-add {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-hover);
+}
+
+.settings-inline-add .fault-field__control {
+    max-width: 340px;
+}
+
+.settings-remove-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-surface);
+    color: var(--badge-red-text);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.settings-remove-btn:disabled {
+    color: var(--color-text-muted);
+    background: var(--color-bg-muted);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.settings-log-chips {
+    margin-bottom: 0;
+}
+
+.settings-account-panel {
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 720px;
+}
+
+.settings-account-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.settings-password-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.settings-password-error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--badge-red-bg);
+    color: var(--badge-red-text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.settings-account-actions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+
+/* =========================================================
+   GROUP 4A: DEPARTMENT OFFICER HEADER CONTEXT BADGE
+   ========================================================= */
+.officer-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }

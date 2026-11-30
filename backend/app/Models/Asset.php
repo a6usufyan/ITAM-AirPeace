@@ -46,6 +46,16 @@ class Asset extends Model
         return $this->hasMany(MaintenanceRequest::class);
     }
 
+    public function assetRequests(): HasMany
+    {
+        return $this->hasMany(AssetRequest::class);
+    }
+
+    public function missingAssetReports(): HasMany
+    {
+        return $this->hasMany(MissingAssetReport::class);
+    }
+
     public function activeAssignment()
     {
         return $this->hasOne(AssetAssignment::class)

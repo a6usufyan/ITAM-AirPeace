@@ -5,7 +5,7 @@ import {
     type ChangeEvent,
     type FormEvent,
 } from 'react';
-import { ChevronDown, ChevronLeft, ImagePlus, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ImagePlus } from 'lucide-react';
 import { useStaffWorkspace } from '../../contexts/StaffWorkspaceContext';
 import {
     MOCK_EVIDENCE_THUMBNAIL,
@@ -93,27 +93,6 @@ export default function RequestAssetDrawer() {
         closeRequestAsset();
     };
 
-    const handleFillSample = () => {
-        if (requestType === 'New Asset') {
-            setCategory('Desktop');
-            setSpecification(
-                'HP ProOne G11 All-in-one desktop minimum 16gb ram, 512gb memory.',
-            );
-            setRequestReason('Existing equipment is Inefficient');
-            setJustification(
-                'The MCC office needs a dedicated all-in-one desktop to run modern flight tracking software with proper redundancy.',
-            );
-        } else {
-            setAssetToReplace('Lenovo ThinkPad E14');
-            setReplacementSpecification(
-                'Lenovo ThinkPad T14s Gen 5, 16GB RAM, 512GB SSD',
-            );
-            setReasonForReplacement(
-                'Persistent faults at different unpredictable times during flight dispatch shifts.',
-            );
-        }
-    };
-
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (!file) return;
@@ -183,17 +162,6 @@ export default function RequestAssetDrawer() {
                     >
                         Request an Asset
                     </h2>
-                    {!submittedRequest && (
-                        <button
-                            type="button"
-                            className="fault-drawer__sample-btn"
-                            onClick={handleFillSample}
-                            title="Pre-fill with a sample request"
-                        >
-                            <Sparkles size={13} />
-                            <span>Fill Sample</span>
-                        </button>
-                    )}
                 </header>
 
                 {submittedRequest ? (

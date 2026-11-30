@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Calendar, ChevronDown, ChevronLeft, ImagePlus, Sparkles } from 'lucide-react';
+import { Calendar, ChevronDown, ChevronLeft, ImagePlus } from 'lucide-react';
 import { useStaffWorkspace } from '../../contexts/StaffWorkspaceContext';
 import {
     ISSUE_CATEGORIES,
@@ -75,17 +75,6 @@ export default function ReportFaultDrawer({
         closeReportFault();
     };
 
-    const handleFillSample = () => {
-        setSelectedAsset('HP Flex 15');
-        setIssueCategory('Hardware Failure');
-        setDescription(
-            'The display flickers and sometimes switches off during use.',
-        );
-        setIssueDate('Oct 11, 2026');
-        setEvidenceFileName('img20261011_5670rt9cv12346.jpeg');
-        setEvidencePreviewUrl(MOCK_EVIDENCE_THUMBNAIL);
-    };
-
     const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (!file) return;
@@ -156,17 +145,6 @@ export default function ReportFaultDrawer({
                     <h2 id="fault-drawer-title" className="fault-drawer__title">
                         Report a Fault
                     </h2>
-                    {!submittedRequest && (
-                        <button
-                            type="button"
-                            className="fault-drawer__sample-btn"
-                            onClick={handleFillSample}
-                            title="Pre-fill with the Figma reference example"
-                        >
-                            <Sparkles size={13} />
-                            <span>Fill Sample</span>
-                        </button>
-                    )}
                 </header>
 
                 {submittedRequest ? (

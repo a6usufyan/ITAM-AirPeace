@@ -48,11 +48,13 @@ export interface Asset {
     gridCategory?: AssetCategory;
     status: AssetStatus;
     assignedTo: AssetAssignee | null;
+    department?: string;
     location: string;
     gridLocation?: string;
     lastUpdated: string;
     updatedAtOrder: number;
     warranty: WarrantyState;
+    warrantyExpiry?: string;
     condition: AssetCondition;
     imageUrl: string;
 }
@@ -98,6 +100,15 @@ export type IssueCategory =
     | 'Software Problem'
     | 'Other';
 
+export interface MaintenanceLog {
+    id: string;
+    workPerformed: string;
+    loggedBy: string;
+    date: string;
+    statusAfter: MaintenanceRequestStatus;
+    postCondition?: AssetCondition;
+}
+
 export interface MaintenanceRequest {
     id: number;
     requestId: string;
@@ -108,9 +119,13 @@ export interface MaintenanceRequest {
     dateSubmitted: string;
     detailDateSubmitted?: string;
     submittedOrder: number;
+    reportedBy?: string;
+    department?: string;
+    clearedByDeptOfficer?: boolean;
     evidenceFileName?: string;
     evidenceThumbUrl?: string;
     history: RequestTimelineStep[];
+    logs?: MaintenanceLog[];
 }
 
 export type AssetRequestType = 'New Asset' | 'Replacement';
@@ -126,6 +141,11 @@ export interface StaffAssetRequest {
     dateSubmitted: string;
     detailDateSubmitted?: string;
     submittedOrder: number;
+    requesterName?: string;
+    requesterDepartment?: string;
+    clearedByDeptOfficer?: boolean;
+    adminDecision?: 'Pending' | 'Approved' | 'Rejected' | 'Resolved';
+    reviewComment?: string;
     /* For New Asset requests */
     specification?: string;
     justification?: string;
@@ -144,6 +164,8 @@ export type AssignmentTargetType = 'Personnel' | 'Department';
 export interface AssignmentRecord {
     id: number;
     assignId: string;
+    assetId?: string;
+    category?: AssetCategory;
     serialNo: string;
     assetName: string;
     assignedTo: AssetAssignee;
@@ -157,6 +179,9 @@ export interface AssignmentRecord {
         avatarColor: string;
     };
     status: AssignmentStatus;
+    returnDate?: string;
+    returnCondition?: AssetCondition;
+    returnNotes?: string;
 }
 
 export type IncidentType =
@@ -166,8 +191,11 @@ export type IncidentType =
     | 'Unaccounted after shift'
     | 'Other';
 
+export type MissingReportStatus = 'Open' | 'Under Investigation' | 'Resolved';
+
 export interface MissingAssetReport {
     id: number;
+    reportId?: string;
     assetName: string;
     incidentType: IncidentType;
     lastKnownLocation: string;
@@ -175,6 +203,10 @@ export interface MissingAssetReport {
     description: string;
     evidenceFileName?: string;
     dateReported: string;
+    reportedBy?: string;
+    department?: string;
+    status?: MissingReportStatus;
+    history?: RequestTimelineStep[];
 }
 
 export type ViewMode = 'table' | 'grid';

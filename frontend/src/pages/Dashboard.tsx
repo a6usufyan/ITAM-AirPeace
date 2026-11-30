@@ -1,5 +1,6 @@
 import { useStaffWorkspace } from '../contexts/StaffWorkspaceContext';
-import ComingSoon from './ComingSoon';
+import AdminDashboard from './admin/AdminDashboard';
+import OfficerDashboard from './officer/OfficerDashboard';
 import StaffDashboard from './staff/StaffDashboard';
 
 export default function Dashboard() {
@@ -9,5 +10,9 @@ export default function Dashboard() {
         return <StaffDashboard />;
     }
 
-    return <ComingSoon moduleName="Dashboard" />;
+    if (activeRole === 'Department Officer') {
+        return <OfficerDashboard />;
+    }
+
+    return <AdminDashboard />;
 }
