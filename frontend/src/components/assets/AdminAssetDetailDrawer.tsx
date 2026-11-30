@@ -323,7 +323,7 @@ export default function AdminAssetDetailDrawer() {
                             <>
                                 <button
                                     type="button"
-                                    className="btn btn--outline-pill"
+                                    className="ui-btn ui-btn--outline-pill"
                                     onClick={() =>
                                         openEditAsset(selectedAdminAsset)
                                     }
@@ -335,7 +335,7 @@ export default function AdminAssetDetailDrawer() {
                                 {selectedAdminAsset.status === 'Unassigned' && (
                                     <button
                                         type="button"
-                                        className="btn btn--outline-pill"
+                                        className="ui-btn ui-btn--outline-pill"
                                         onClick={() =>
                                             openNewAssignment({
                                                 preselectedAsset:
@@ -351,7 +351,7 @@ export default function AdminAssetDetailDrawer() {
                                 {selectedAdminAsset.status !== 'EOL' && (
                                     <button
                                         type="button"
-                                        className="btn btn--outline-pill"
+                                        className="ui-btn ui-btn--outline-pill"
                                         onClick={() => setConfirmingEol(true)}
                                     >
                                         <AlertTriangle
@@ -367,7 +367,7 @@ export default function AdminAssetDetailDrawer() {
                                 {selectedAdminAsset.status === 'Unassigned' && (
                                     <button
                                         type="button"
-                                        className="btn btn--outline-pill"
+                                        className="ui-btn ui-btn--outline-pill"
                                         onClick={() =>
                                             openNewAssignment({
                                                 preselectedAsset:
@@ -382,7 +382,7 @@ export default function AdminAssetDetailDrawer() {
                                 )}
                                 <button
                                     type="button"
-                                    className="btn btn--outline-pill"
+                                    className="ui-btn ui-btn--outline-pill"
                                     onClick={() => {
                                         const name = selectedAdminAsset.name;
                                         handleClose();

@@ -15,6 +15,7 @@ export default function NewAssignmentDrawer() {
         newAssignmentPreselect,
         closeNewAssignment,
         addAssignment,
+        openAssignmentDetail,
         adminAssets,
         employees,
         departments,
@@ -26,16 +27,25 @@ export default function NewAssignmentDrawer() {
         () =>
             employees
                 .filter((u) => u.is_active)
-                .map((u) => ({
-                    id: u.id,
-                    name: u.name,
-                    employeeId: u.employee_number || `EMP-${u.id}`,
-                    department: u.department?.name || 'Unassigned',
-                    location: 'Lagos HQ — Ikeja',
-                    initials: computeInitials(u.name),
-                    avatarColor: pickAvatarColor(u.id),
-                })),
-        [employees],
+                .map((u) => {
+                    const deptRecord = departments.find(
+                        (d) => d.id === u.department?.id,
+                    );
+                    return {
+                        id: u.id,
+                        name: u.name,
+                        employeeId: u.employee_number || `EMP-${u.id}`,
+                        department: u.department?.name || 'Unassigned',
+                        location:
+                            deptRecord?.description ||
+                            (u.department?.code
+                                ? `${u.department.code} Office, Lagos`
+                                : 'Lagos HQ — Ikeja'),
+                        initials: computeInitials(u.name),
+                        avatarColor: pickAvatarColor(u.id),
+                    };
+                }),
+        [employees, departments],
     );
 
     const liveDepartments = useMemo(
@@ -58,11 +68,10 @@ export default function NewAssignmentDrawer() {
 
     const scopedPersonnel = useMemo(() => {
         if (!isDeptOfficer) return livePersonnel;
-        const matched = livePersonnel.filter(
+        return livePersonnel.filter(
             (p) =>
                 p.department.toLowerCase() === officerDepartment.toLowerCase(),
         );
-        return matched.length > 0 ? matched : livePersonnel;
     }, [isDeptOfficer, officerDepartment, livePersonnel]);
 
     const dialogRef = useRef<HTMLDialogElement>(null);
@@ -75,8 +84,16 @@ export default function NewAssignmentDrawer() {
         useState<AssignmentRecord | null>(null);
 
     const availableAssets = useMemo(() => {
+        const deptKey = officerDepartment.toLowerCase();
         return adminAssets
-            .filter((a) => a.status === 'Unassigned')
+            .filter((a) => {
+                if (a.status !== 'Unassigned') return false;
+                if (!isDeptOfficer) return true;
+                return (
+                    a.location.toLowerCase().includes(deptKey) ||
+                    (a.assignedTo?.name.toLowerCase().includes(deptKey) ?? false)
+                );
+            })
             .map((a) => ({
                 id: a.id,
                 name: a.name,
@@ -86,7 +103,7 @@ export default function NewAssignmentDrawer() {
                 serialNo: a.serialNo,
                 currentLocation: a.location,
             }));
-    }, [adminAssets]);
+    }, [adminAssets, isDeptOfficer, officerDepartment]);
 
     useEffect(() => {
         const dialog = dialogRef.current;
@@ -238,7 +255,11 @@ export default function NewAssignmentDrawer() {
                         referenceLabel="Assignment ID"
                         referenceId={submittedAssignment.assignId}
                         primaryActionLabel="View Assigned Asset"
-                        onPrimaryAction={handleClose}
+                        onPrimaryAction={() => {
+                            const created = submittedAssignment;
+                            handleClose();
+                            openAssignmentDetail(created);
+                        }}
                         onClose={handleClose}
                     />
                 ) : (
@@ -328,7 +349,7 @@ export default function NewAssignmentDrawer() {
                                                 key={asset.id}
                                                 value={asset.label}
                                             >
-                                                {asset.label}
+                                                {asset.name}
                                             </option>
                                         ))}
                                     </select>
@@ -450,7 +471,7 @@ export default function NewAssignmentDrawer() {
                                                       key={person.id}
                                                       value={person.name}
                                                   >
-                                                      {person.name} ({person.department})
+                                                      {person.name}
                                                   </option>
                                               ))
                                             : liveDepartments.map(

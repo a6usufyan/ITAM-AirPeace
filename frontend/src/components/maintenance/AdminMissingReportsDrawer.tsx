@@ -267,7 +267,7 @@ export default function AdminMissingReportsDrawer() {
                                 {currentStatus !== 'Under Investigation' && (
                                     <button
                                         type="button"
-                                        className="btn btn--outline-pill"
+                                        className="ui-btn ui-btn--outline-pill"
                                         onClick={() => {
                                             updateMissingReportStatus(
                                                 selectedMissingReport.id,

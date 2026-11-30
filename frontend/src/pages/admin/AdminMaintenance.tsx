@@ -384,7 +384,7 @@ export default function AdminMaintenance() {
                                 </div>
                             </div>
 
-                            <div className="asset-filters-panel__grid">
+                            <div className="asset-filters-panel__grid asset-filters-panel__grid--three">
                                 <div className="asset-filter-field">
                                     <label htmlFor="admin-maint-status">
                                         Status

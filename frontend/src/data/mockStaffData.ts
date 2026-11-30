@@ -451,7 +451,7 @@ export const initialStaffAssetRequests: StaffAssetRequest[] = [
             },
             {
                 id: 'ar2-4',
-                title: 'Asset Allocation in Progress',
+                title: 'Acquisition in Progress',
                 actor: 'Stanley Ugwueze',
                 roleLabel: 'admin',
                 date: 'Aug 18, 2026',

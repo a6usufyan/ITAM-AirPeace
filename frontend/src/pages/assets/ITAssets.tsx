@@ -89,7 +89,7 @@ const ADMIN_ASSET_KPI_ITEMS: KpiStatItem[] = [
     { id: 'unassigned', label: 'Unassigned', value: '825' },
 ];
 
-const PAGE_SIZE = 17;
+const PAGE_SIZE = 14;
 
 export default function ITAssets() {
     const {

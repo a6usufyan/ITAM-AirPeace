@@ -198,7 +198,7 @@ export default function StaffAssetDetailDrawer() {
                     <footer className="staff-asset-detail__footer">
                         <button
                             type="button"
-                            className="btn btn--outline-pill"
+                            className="ui-btn ui-btn--outline-pill"
                             onClick={() =>
                                 openReportMissing(selectedStaffAsset.name)
                             }
@@ -209,7 +209,7 @@ export default function StaffAssetDetailDrawer() {
 
                         <button
                             type="button"
-                            className="btn btn--outline-pill"
+                            className="ui-btn ui-btn--outline-pill"
                             onClick={() =>
                                 openReportFault(selectedStaffAsset.name)
                             }

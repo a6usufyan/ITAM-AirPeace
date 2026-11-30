@@ -25,6 +25,7 @@ const CATEGORY_OPTIONS: Array<AssetCategory | 'All'> = [
     'Mouse',
     'Printer',
     'Projector',
+    'Radio',
     'Router',
     'Scanner',
     'Switch',

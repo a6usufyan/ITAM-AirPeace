@@ -201,18 +201,20 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
                                 <span>Role: {displayRole}</span>
                             </div>
                             <div className="profile-menu__divider" />
-                            <button
-                                type="button"
-                                className="profile-menu__item"
-                                role="menuitem"
-                                onClick={() => {
-                                    setProfileOpen(false);
-                                    navigate('/settings');
-                                }}
-                            >
-                                <UserIcon size={15} />
-                                <span>Account Settings</span>
-                            </button>
+                            {displayRole === 'Admin' && (
+                                <button
+                                    type="button"
+                                    className="profile-menu__item"
+                                    role="menuitem"
+                                    onClick={() => {
+                                        setProfileOpen(false);
+                                        navigate('/settings');
+                                    }}
+                                >
+                                    <UserIcon size={15} />
+                                    <span>Account Settings</span>
+                                </button>
+                            )}
                             <button
                                 type="button"
                                 className="profile-menu__item profile-menu__item--danger"

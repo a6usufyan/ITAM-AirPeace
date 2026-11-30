@@ -391,7 +391,7 @@ export default function MaintenanceRequestDetailDrawer() {
                                         'Open' && (
                                         <button
                                             type="button"
-                                            className="btn btn--outline-pill"
+                                            className="ui-btn ui-btn--outline-pill"
                                             onClick={() =>
                                                 addMaintenanceLog(
                                                     selectedMaintenanceRequest.id,

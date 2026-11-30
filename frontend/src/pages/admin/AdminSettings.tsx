@@ -604,7 +604,7 @@ export default function AdminSettings() {
                                         type="text"
                                         readOnly
                                         className="fault-field__control fault-field__readonly"
-                                        value="IT Dept."
+                                        value={user?.department || 'IT Dept.'}
                                     />
                                 </div>
                             </div>

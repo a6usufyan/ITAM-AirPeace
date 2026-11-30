@@ -412,7 +412,7 @@ export default function ReportFaultDrawer({
                             }`}
                             disabled={!isFormValid}
                         >
-                            Submit Maintenace Request
+                            Submit Maintenance Request
                         </button>
                     </div>
                 </form>

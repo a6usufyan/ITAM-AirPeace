@@ -310,7 +310,9 @@ export default function AdminDashboard() {
                             </span>
                         </div>
                         <p className="kpi-stat-card__value">
-                            {metrics.activeAssignments.toLocaleString()}
+                            {metrics.activeAssignments < 10
+                                ? `0${metrics.activeAssignments}`
+                                : metrics.activeAssignments.toLocaleString()}
                         </p>
                     </article>
 
@@ -399,26 +401,32 @@ export default function AdminDashboard() {
                         Assets by Category
                     </h2>
 
-                    <ul className="staff-dash-category-list">
-                        {categoryBreakdown.map(({ category, count }) => (
-                            <li
-                                key={category}
-                                className="staff-dash-category-item"
-                            >
-                                <span className="staff-dash-category-item__left">
-                                    <span className="staff-dash-category-item__icon">
-                                        <CategoryIcon category={category} />
+                    {categoryBreakdown.length === 0 ? (
+                        <div className="assets-empty-state">
+                            <p>No categorized assets yet.</p>
+                        </div>
+                    ) : (
+                        <ul className="staff-dash-category-list">
+                            {categoryBreakdown.map(({ category, count }) => (
+                                <li
+                                    key={category}
+                                    className="staff-dash-category-item"
+                                >
+                                    <span className="staff-dash-category-item__left">
+                                        <span className="staff-dash-category-item__icon">
+                                            <CategoryIcon category={category} />
+                                        </span>
+                                        <span className="staff-dash-category-item__name">
+                                            {category}
+                                        </span>
                                     </span>
-                                    <span className="staff-dash-category-item__label">
-                                        {category}
+                                    <span className="staff-dash-category-item__count">
+                                        {count}
                                     </span>
-                                </span>
-                                <span className="staff-dash-category-item__count">
-                                    {count}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </article>
 
                 {/* Recent Assignments */}
@@ -427,59 +435,80 @@ export default function AdminDashboard() {
                         Recent Assignments
                     </h2>
 
-                    <div className="staff-dash-table-wrap">
-                        <table className="staff-dash-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Assign. ID</th>
-                                    <th scope="col">Asset Name</th>
-                                    <th scope="col">Assigned To</th>
-                                    <th scope="col">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {recentAssignments.map((item) => (
-                                    <tr
-                                        key={item.id}
-                                        className="staff-dash-table__row"
-                                        onClick={() =>
-                                            openAssignmentDetail(item)
-                                        }
-                                    >
-                                        <td className="staff-dash-table__id">
-                                            {item.assignId}
-                                        </td>
-                                        <td className="staff-dash-table__name">
-                                            {item.assetName}
-                                        </td>
-                                        <td>
-                                            <div className="assigned-cell">
-                                                <Avatar
-                                                    type={item.assignedTo.type}
-                                                    name={item.assignedTo.name}
-                                                    initials={
-                                                        item.assignedTo.initials
-                                                    }
-                                                    color={
-                                                        item.assignedTo
-                                                            .avatarColor
-                                                    }
-                                                    size="sm"
-                                                />
-                                                <span className="assigned-cell__name">
-                                                    {item.assignedTo.name}
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <AssignmentStatusBadge
-                                                status={item.status}
-                                            />
-                                        </td>
+                    <div className="staff-dash-mini-table-wrap">
+                        {recentAssignments.length === 0 ? (
+                            <div className="assets-empty-state">
+                                <p>No recent assignments recorded.</p>
+                            </div>
+                        ) : (
+                            <table className="staff-dash-mini-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Assign. ID</th>
+                                        <th scope="col">Asset Name</th>
+                                        <th scope="col">Assigned To</th>
+                                        <th scope="col">Status</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {recentAssignments.map((item) => (
+                                        <tr
+                                            key={item.id}
+                                            className="is-clickable-row"
+                                            tabIndex={0}
+                                            onClick={() =>
+                                                openAssignmentDetail(item)
+                                            }
+                                            onKeyDown={(e) => {
+                                                if (
+                                                    e.key === 'Enter' ||
+                                                    e.key === ' '
+                                                ) {
+                                                    e.preventDefault();
+                                                    openAssignmentDetail(item);
+                                                }
+                                            }}
+                                        >
+                                            <td className="is-muted">
+                                                {item.assignId}
+                                            </td>
+                                            <td className="is-primary">
+                                                {item.assetName}
+                                            </td>
+                                            <td>
+                                                <div className="assigned-cell">
+                                                    <Avatar
+                                                        type={
+                                                            item.assignedTo.type
+                                                        }
+                                                        name={
+                                                            item.assignedTo.name
+                                                        }
+                                                        initials={
+                                                            item.assignedTo
+                                                                .initials
+                                                        }
+                                                        color={
+                                                            item.assignedTo
+                                                                .avatarColor
+                                                        }
+                                                        size="sm"
+                                                    />
+                                                    <span className="assigned-cell__name">
+                                                        {item.assignedTo.name}
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <AssignmentStatusBadge
+                                                    status={item.status}
+                                                />
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        )}
                     </div>
 
                     <div className="staff-dash-card__footer">
@@ -498,43 +527,59 @@ export default function AdminDashboard() {
                         Recent Maintenance Requests
                     </h2>
 
-                    <div className="staff-dash-table-wrap">
-                        <table className="staff-dash-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Request ID</th>
-                                    <th scope="col">Affected Asset</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Date Submitted</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {recentMaintenance.map((req) => (
-                                    <tr
-                                        key={req.id}
-                                        className="staff-dash-table__row"
-                                        onClick={() =>
-                                            openMaintenanceDetail(req)
-                                        }
-                                    >
-                                        <td className="staff-dash-table__id">
-                                            {req.requestId}
-                                        </td>
-                                        <td className="staff-dash-table__name">
-                                            {req.affectedAsset}
-                                        </td>
-                                        <td>
-                                            <MaintenanceStatusBadge
-                                                status={req.status}
-                                            />
-                                        </td>
-                                        <td className="staff-dash-table__date">
-                                            {req.dateSubmitted}
-                                        </td>
+                    <div className="staff-dash-mini-table-wrap">
+                        {recentMaintenance.length === 0 ? (
+                            <div className="assets-empty-state">
+                                <p>No recent maintenance requests.</p>
+                            </div>
+                        ) : (
+                            <table className="staff-dash-mini-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Request ID</th>
+                                        <th scope="col">Affected Asset</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Date Submitted</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {recentMaintenance.map((req) => (
+                                        <tr
+                                            key={req.id}
+                                            className="is-clickable-row"
+                                            tabIndex={0}
+                                            onClick={() =>
+                                                openMaintenanceDetail(req)
+                                            }
+                                            onKeyDown={(e) => {
+                                                if (
+                                                    e.key === 'Enter' ||
+                                                    e.key === ' '
+                                                ) {
+                                                    e.preventDefault();
+                                                    openMaintenanceDetail(req);
+                                                }
+                                            }}
+                                        >
+                                            <td className="is-muted">
+                                                {req.requestId}
+                                            </td>
+                                            <td className="is-primary">
+                                                {req.affectedAsset}
+                                            </td>
+                                            <td>
+                                                <MaintenanceStatusBadge
+                                                    status={req.status}
+                                                />
+                                            </td>
+                                            <td className="is-nowrap">
+                                                {req.dateSubmitted}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        )}
                     </div>
 
                     <div className="staff-dash-card__footer">

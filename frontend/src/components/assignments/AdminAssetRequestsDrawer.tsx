@@ -44,10 +44,7 @@ export default function AdminAssetRequestsDrawer() {
     const scopedRequests = useMemo(() => {
         if (activeRole === 'Department Officer') {
             return staffAssetRequests.filter(
-                (r) =>
-                    !r.requesterDepartment ||
-                    r.requesterDepartment === officerDepartment ||
-                    r.requesterDepartment === 'MCC Dept.',
+                (r) => r.requesterDepartment === officerDepartment,
             );
         }
         return staffAssetRequests;
@@ -347,7 +344,7 @@ export default function AdminAssetRequestsDrawer() {
                                     <>
                                         <button
                                             type="button"
-                                            className="btn btn--outline-pill"
+                                            className="ui-btn ui-btn--outline-pill"
                                             onClick={() =>
                                                 reviewAssetRequest(
                                                     selectedAdminAssetRequest.id,
@@ -378,7 +375,7 @@ export default function AdminAssetRequestsDrawer() {
                                     <>
                                         <button
                                             type="button"
-                                            className="btn btn--outline-pill admin-request-reject-btn"
+                                            className="ui-btn ui-btn--outline-pill admin-request-reject-btn"
                                             onClick={() =>
                                                 reviewAssetRequest(
                                                     selectedAdminAssetRequest.id,

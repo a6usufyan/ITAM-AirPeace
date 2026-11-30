@@ -229,7 +229,7 @@ export default function MaintenanceRequests() {
                             }
                         }}
                     >
-                        Track Maintenace Request
+                        Track Maintenance Request
                     </Button>
 
                     <Button

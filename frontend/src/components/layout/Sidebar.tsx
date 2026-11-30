@@ -15,27 +15,28 @@ export function ItamLogoMark() {
 /* Custom filled SVG icons matching the Figma sidebar reference 1:1 */
 const DashboardIcon = () => (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor" />
-        <circle cx="14.5" cy="5.5" r="3.5" fill="currentColor" opacity="0.45" />
-        <rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.45" />
-        <rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor" />
+        <rect x="2" y="2" width="7" height="7" rx="1.8" fill="currentColor" />
+        <rect x="11" y="2" width="7" height="7" rx="1.8" fill="currentColor" />
+        <rect x="2" y="11" width="7" height="7" rx="1.8" fill="currentColor" opacity="0.45" />
+        <rect x="11" y="11" width="7" height="7" rx="1.8" fill="currentColor" />
     </svg>
 );
 
 const ItAssetsIcon = () => (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="3" width="16" height="11" rx="2" fill="currentColor" />
-        <path d="M7.5 16.5H12.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M10 14V16.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <rect x="2" y="3" width="16" height="8.5" rx="2" fill="currentColor" opacity="0.45" />
+        <path d="M2 10.5H18V12.5C18 13.6 17.1 14.5 16 14.5H4C2.9 14.5 2 13.6 2 12.5V10.5Z" fill="currentColor" />
+        <path d="M7.5 17H12.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M10 14.5V17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
 );
 
 const AssignmentsIcon = () => (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="4" y="3" width="12" height="15" rx="2" fill="currentColor" opacity="0.55" />
+        <rect x="4" y="3" width="12" height="15" rx="2" fill="currentColor" opacity="0.45" />
         <rect x="7" y="1.5" width="6" height="3" rx="1" fill="currentColor" />
-        <line x1="7" y1="8.5" x2="13" y2="8.5" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="7" y1="12" x2="11.5" y2="12" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="7" y1="8.5" x2="13" y2="8.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <line x1="7" y1="12" x2="11.5" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
 );
 
@@ -83,18 +84,21 @@ const OrganizationIcon = () => (
 const ReportsIcon = () => (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="currentColor" opacity="0.45" />
-        <path d="M6.5 14V11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M10 14V8.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M13.5 14V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <path d="M5.5 9.2L8.8 6.4L11.2 8L14.5 5.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M12.6 5.2H14.5V7.1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M6.5 14.5V12" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        <path d="M10 14.5V10" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        <path d="M13.5 14.5V8.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
 );
 
 const SettingsIcon = () => (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path
-            d="M10 3.2L11.4 4.3L13.2 3.9L13.9 5.5L15.6 6.1L15.3 7.9L16.5 9.3L15.5 10.9L16 12.6L14.4 13.5L13.9 15.3L12.1 15.1L10.8 16.4L9.2 15.5L7.5 16.1L6.6 14.5L4.8 14.1L5 12.3L3.7 11L4.6 9.4L4 7.7L5.6 6.8L6 5L7.8 5.2L9.1 3.9L10 3.2Z"
+            d="M8.6 2.5H11.4L11.9 4.4C12.4 4.6 12.9 4.9 13.4 5.2L15.2 4.5L16.6 6.9L15.1 8.2C15.2 8.8 15.2 9.4 15.1 10L16.6 11.3L15.2 13.7L13.4 13C12.9 13.3 12.4 13.6 11.9 13.8L11.4 15.7H8.6L8.1 13.8C7.6 13.6 7.1 13.3 6.6 13L4.8 13.7L3.4 11.3L4.9 10C4.8 9.4 4.8 8.8 4.9 8.2L3.4 6.9L4.8 4.5L6.6 5.2C7.1 4.9 7.6 4.6 8.1 4.4L8.6 2.5Z"
             fill="currentColor"
-            opacity="0.55"
+            opacity="0.5"
+            transform="translate(0 0.9)"
         />
         <circle cx="10" cy="10" r="2.6" fill="currentColor" />
     </svg>

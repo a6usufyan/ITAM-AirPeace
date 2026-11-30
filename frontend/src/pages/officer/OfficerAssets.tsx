@@ -296,6 +296,7 @@ export default function OfficerAssets() {
                     onResetFilters={handleResetFilters}
                     filtersOpen={filtersOpen}
                     onToggleFilters={() => setFiltersOpen((prev) => !prev)}
+                    showDepartmentLocation={false}
                 />
 
                 <div className="assets-main-card__body">
