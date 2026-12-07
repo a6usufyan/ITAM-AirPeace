@@ -1,0 +1,46 @@
+server {
+    listen __PORT__ default_server;
+    listen [::]:__PORT__ default_server;
+    server_name _;
+
+    root /var/www/frontend;
+    index index.html;
+
+    client_max_body_size 20M;
+
+    # Backend API, Sanctum CSRF/session endpoints, and Laravel health check
+    location ~ ^/(api|sanctum|up)(/|$) {
+        include fastcgi_params;
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_param SCRIPT_FILENAME /var/www/backend/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_ROOT /var/www/backend/public;
+    }
+
+    # Public Laravel storage (if used)
+    location ^~ /storage/ {
+        alias /var/www/backend/storage/app/public/;
+        try_files $uri =404;
+    }
+
+    # Immutable cache for Vite hashed assets
+    location ^~ /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    # Ensure index.html is always fresh after redeployments
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # React SPA fallback for client-side routes
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+}

@@ -1,0 +1,15 @@
+**/.git
+**/.gitignore
+**/node_modules
+backend/vendor
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/database/*.sqlite
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+frontend/dist
+frontend/.env.local
+frontend/.env.*.local
