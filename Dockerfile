@@ -23,7 +23,7 @@ RUN composer install \
     --optimize-autoloader
 
 # Stage 3: Production runtime (PHP-FPM + Nginx)
-FROM php:8.3-fpm-alpine AS runtime
+FROM php:8.4-fpm-alpine AS runtime
 
 RUN apk add --no-cache \
     bash \
@@ -54,8 +54,9 @@ COPY backend/ ./
 COPY --from=composer-builder /app/backend/vendor ./vendor
 COPY --from=frontend-builder /app/frontend/dist /var/www/frontend
 
-RUN php artisan package:discover --ansi \
+RUN rm -f bootstrap/cache/*.php \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && php artisan package:discover --ansi \
     && chown -R www-data:www-data storage bootstrap/cache database
 
 COPY docker/nginx.conf.template /etc/nginx/http.d/default.conf.template
