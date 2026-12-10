@@ -23,6 +23,9 @@ fi
 
 chown -R www-data:www-data storage bootstrap/cache database
 
+# Stream Laravel logs to container stderr by default so PaaS Deploy Logs show errors
+export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
+
 # Generate an ephemeral APP_KEY only if the host did not provide one
 if [ -z "${APP_KEY:-}" ]; then
     echo "WARNING: APP_KEY is not set; generating an ephemeral key for this boot." >&2
@@ -69,6 +72,9 @@ php artisan view:cache
 if [ ! -L public/storage ]; then
     php artisan storage:link || true
 fi
+
+# Re-apply ownership after root-run artisan commands (migrate, seed, cache)
+chown -R www-data:www-data storage bootstrap/cache
 
 php-fpm -D
 exec nginx -g 'daemon off;'

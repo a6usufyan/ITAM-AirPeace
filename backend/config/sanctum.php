@@ -18,12 +18,30 @@ return [
     |
     */
 
-    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
-        '%s%s%s',
-        'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
-        Sanctum::currentApplicationUrlWithPort(),
-        Sanctum::currentRequestHost(),
-    ))),
+    'stateful' => (static function (): array {
+        $raw = trim((string) env('SANCTUM_STATEFUL_DOMAINS', ''));
+
+        if ($raw !== '') {
+            $domains = array_values(array_filter(array_map(
+                static fn (string $domain): string => rtrim(
+                    preg_replace('#^https?://#i', '', trim($domain)) ?? '',
+                    '/'
+                ),
+                explode(',', $raw)
+            )));
+
+            if ($domains !== []) {
+                return $domains;
+            }
+        }
+
+        return array_values(array_filter(explode(',', sprintf(
+            '%s%s%s',
+            'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
+            Sanctum::currentApplicationUrlWithPort(),
+            Sanctum::currentRequestHost(),
+        ))));
+    })(),
 
     /*
     |--------------------------------------------------------------------------
